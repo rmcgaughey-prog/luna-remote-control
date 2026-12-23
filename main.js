@@ -20,8 +20,15 @@ const controls = {
 const consoleOptions={
   connected:()=>connected(),canChange:()=>connected()&&!busy&&!stopPending&&!finalizingTake,
   idle:()=>stopped()&&!busy&&!stopPending&&!finalizingTake,
-  action:(fn,label)=>void action(fn,label),report:say
+  action:(fn,label)=>void action(fn,label),report:say,
+  trackAllowed:(channel,keepArmed=false)=>trackFocus.allows(channel,keepArmed),
+  trackViewFocused:()=>!!trackFocus.state&&trackFocus.state.mode!=='all'
 };
+const trackFocus=new RemoteTrackFocus({...consoleOptions,changed:()=>{
+  for(const row of rows.values())renderRow(row);
+  mixer.focusChanged();
+  timelineView.focusChanged();
+}});
 const mixer=new RemoteMixer(consoleOptions);
 const cues=new RemoteCues(consoleOptions);
 const timelineView=new RemoteTimeline(consoleOptions);
@@ -153,6 +160,7 @@ function renderTransport() {
   cues.refreshAvailability();
   if(online&&!counterExpanded&&!$('timeline-panel').hidden)timelineView.activate(session);
   timelineView.renderControls();
+  trackFocus.renderAvailability();
   for(const b of $('marker-list').querySelectorAll('.marker-row'))b.disabled=!idle;
   for(const b of $('marker-list').querySelectorAll('.marker-edit'))b.disabled=changing;
 }
@@ -398,7 +406,7 @@ function renderRow(r){
   r.monitor.disabled=!ok||t.trackType.value!=='audio'||typeof t.inputMonitor.value!=='boolean';
   r.selected.disabled=!connected()||busy||stopPending;
   const search=$('track-search').value.toLowerCase();
-  r.root.hidden=(!name.toLowerCase().includes(search))||($('armed-only').checked&&t.recordEnabled.value!==true);
+  r.root.hidden=(!name.toLowerCase().includes(search))||($('armed-only').checked&&t.recordEnabled.value!==true)||!trackFocus.allows(t,true);
 }
 function drawMeter(r){
   const levels=r.track.meter.level.value??[], clips=r.track.meter.clip.value??[];
@@ -877,6 +885,7 @@ for(const [id,direction] of [['prev-marker',-1],['next-marker',1]])bindButton(id
 },'Locate marker');
 function tab(view){
   document.body.dataset.view=view;
+  trackFocus.setView(view);
   if(view!=='mixer')mixer.deactivate();
   if(view!=='cues')cues.deactivate();
   if(view!=='timeline')timelineView.deactivate();
@@ -900,7 +909,7 @@ function applyColor(value){
 try{applyColor(localStorage.getItem('luna-remote.color'));}catch{applyColor('amber');}
 $('counter-color').addEventListener('change',()=>{const value=$('counter-color').value;applyColor(value);try{localStorage.setItem('luna-remote.color',value);}catch{}});
 function clearSession(){
-  mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
+  trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
   [sessionOff,rowOff,markerOff,playlistOff,takeMetadataOff].forEach(list=>list.splice(0).forEach(off=>off()));
   armModeNode=null;armModeReady=false;gainServiceReady=false;takeMetadataStore=null;takeEditorId='';takeDraftDirty=false;$('bookmark-form').hidden=true;$('bookmark-name').value='';$('bookmark-notes').value='';$('new-track-form').hidden=true;$('new-track-name').value='';$('auto-gain-panel').hidden=true;$('open-auto-gain').setAttribute('aria-expanded','false');$('take-track').value='';$('take-version').value='';
   session=null;editingMarkerId=null;pendingCapture=null;lastRecording=null;lastTake=[];finalizingTake=false;$('jump-location').value='';busy=false;stopPending=false;stopRequested=true;pendingAction=undefined;inputs=[];++inputsGeneration;rows.clear();$('track-list').replaceChildren();$('marker-list').replaceChildren();$('marker-name').value='';$('punch-in').value='';$('punch-out').value='';
@@ -916,6 +925,7 @@ async function bindSession(){
   try{
     await next.ready();if(disposed||ticket!==generation)return;
     session=next;$('session-name').textContent=next.name.value||'LUNA session';say();
+    trackFocus.bind(next,luna);
     const t=next.transport;
     let recordingWasActive=t.recordEnabled.value===true;
     const refreshTakesAfterRecording=()=>{

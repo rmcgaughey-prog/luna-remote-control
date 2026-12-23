@@ -197,7 +197,16 @@ class RemoteTimeline {
 
   tracks() {
     const search=this.$('timeline-search').value.trim().toLowerCase();
-    return (this.session?.visibleTracks??[]).filter(track=>this.session.playlistFor(track)&&String(track.name.value??'').toLowerCase().includes(search));
+    return (this.session?.visibleTracks??[]).filter(track=>this.options.trackAllowed(track)&&this.session.playlistFor(track)&&String(track.name.value??'').toLowerCase().includes(search));
+  }
+
+  focusChanged() {
+    if (!this.session) return;
+    this.bank=0;
+    this.selection=null;
+    this.gesture=null;
+    this.preview=null;
+    this.refreshLanes();
   }
 
   changeBank(direction) {

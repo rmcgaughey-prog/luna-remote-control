@@ -1,6 +1,6 @@
 # LUNA Remote Control — User Guide
 
-**R-McG · v1.0.1**
+**R-McG · v1.1.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -10,12 +10,22 @@ Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, 
 
 ![Open on Device and pairing workflow](images/pairing.svg)
 
-1. Download the `LUNA-Remote-Control-1.0.1.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
+1. Download the `LUNA-Remote-Control-1.1.0.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
 2. Open a session in LUNA and choose **Add Ons → Open on Device**.
 3. Scan the QR code with your device's camera or open the provided link in its browser.
 4. Enter the four-digit code shown on your device into LUNA's Pair Device prompt. Choose **LUNA Remote Control** on the paired device.
 
 The device controls your open LUNA session. Recording and playback take place on the LUNA computer, through its audio interface and studio monitoring. Pair devices you trust and remove access in LUNA's Add Ons device settings when it is no longer needed.
+
+## Focus tracks with Track View
+
+![Track View on a tablet](../screenshot.png)
+
+Open **Track View** below the view tabs in Tracks, Mixer or Edit. Choose **All Tracks**, a track type, a name-based group, a saved preset, or **Follow LUNA visibility**. This changes the current remote device's displayed tracks. Armed tracks remain accessible in Tracks.
+
+While stopped, tap **Apply view in LUNA** to change which tracks and buses appear in LUNA's Timeline and Mixer, or **Show All in LUNA** to restore all managed channels. Choose **Follow LUNA visibility** to mirror host changes made by another device or the desktop.
+
+Expand **Customize tracks** to select individual channels, capture the current LUNA view, or show and hide channels directly. Tap **Use Selected as Remote View** to preview a custom view. Name it and tap **Save Preset** to share it with Track Show/Hide in the current session. Select an existing saved preset and use **Update Selected Preset** to change its membership.
 
 ## Record yourself
 

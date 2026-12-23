@@ -193,18 +193,26 @@ class RemoteMixer extends RemoteMixControls {
     this.queueRender();
   }
 
+  focusChanged() {
+    if (!this.session) return;
+    this.bank=0;
+    if(this.detailChannel&&!this.options.trackAllowed(this.detailChannel))this.closeDetail();
+    this.queueRender(true);
+  }
+
   rows(session) {
     const mode=this.$('mix-filter').value;
     const search=this.$('mix-search').value.trim().toLowerCase();
     const tree=Luna.folderTree(session);
     return tree.visibleRows({
-      collapsed:mode==='all'&&!search?this.collapsed:[],
+      collapsed:mode==='all'&&!search&&!this.options.trackViewFocused()?this.collapsed:[],
       filter:row=>{
         const ch=row.channel;
         const system=ch instanceof Luna.Bus?!['aux','master'].includes(ch.busType.value): ['click','count_in'].includes(ch.trackType.value);
         if(search&&!String(ch.name.value??'').toLowerCase().includes(search))return false;
         if(mode==='system')return system;
         if(system)return false;
+        if(!this.options.trackAllowed(ch,mode==='armed'))return false;
         if(mode==='tracks')return ch instanceof Luna.Track||row.isFolder;
         if(mode==='buses')return ch instanceof Luna.Bus;
         if(mode==='armed')return ch instanceof Luna.Track&&ch.recordEnabled.value===true;
