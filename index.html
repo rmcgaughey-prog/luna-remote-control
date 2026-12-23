@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUNA Remote Control — R-McG</title><link rel="stylesheet" href="luna-tokens.css"><link rel="stylesheet" href="remote.css"></head>
+<body>
+<header class="top">
+ <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.0.0</span><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
+ <div class="connection"><span id="connection-dot"></span><span id="session-name">Connecting to LUNA…</span><span id="state">OFFLINE</span></div>
+ <div class="counter" id="counter-locate" role="button" tabindex="0" aria-label="Enter a bar, beat and optional tick to locate" aria-expanded="false" aria-controls="counter-location-form" title="Tap to enter a location">
+  <div class="digits"><div id="bar" class="number" role="img" aria-label="Bar unavailable"></div><span>BAR</span></div>
+  <div class="pulse-wrap"><span id="beat-led" class="beat-led" role="img" aria-label="Visual metronome stopped"></span><span>PULSE</span></div>
+  <div class="digits"><div id="beat" class="number" role="img" aria-label="Beat unavailable"></div><span>BEAT</span></div>
+ </div>
+ <form id="counter-location-form" class="counter-location-form" hidden>
+  <input id="counter-location" type="text" inputmode="text" autocomplete="off" placeholder="32 1 000" aria-label="Bar beat and optional ticks" required>
+  <button id="counter-location-go" type="submit">Locate</button><button id="counter-location-cancel" type="button">Cancel</button>
+ </form>
+ <div class="counter-meta"><span id="tempo-meter">— BPM · —/—</span><button id="arm-mode" type="button" aria-pressed="false" title="Accelerated Realtime Monitoring (Apollo mode)">ARM</button><label>Color <select id="counter-color"><option value="amber">Amber</option><option value="red">Red</option><option value="green">Green</option><option value="cyan">Cyan</option><option value="blue">Blue</option><option value="violet">Violet</option><option value="pink">Pink</option><option value="white">White</option></select></label></div>
+ <div class="transport" aria-label="Transport">
+  <button id="home" title="Return to arrangement start"><span class="symbol">⏮</span>Start</button>
+  <button id="stop"><span class="symbol">■</span>Stop</button>
+  <button id="play"><span class="symbol">▶</span>Play</button>
+  <button id="record"><span class="symbol">●</span><span id="record-label">Record</span></button>
+  <button id="loop" aria-pressed="false"><span class="symbol">↻</span>Loop</button>
+  <button id="mark" title="Drop a named marker at the current playhead" aria-label="Drop marker"><span class="symbol">◆</span>Mark</button>
+ </div>
+ <div class="armed"><span id="armed-summary">No tracks loaded</span><span id="message" role="status"></span><span id="record-problem" hidden></span></div>
+</header>
+<main>
+ <nav class="tabs" aria-label="Views"><button id="tracks-tab" aria-pressed="true">Tracks</button><button id="markers-tab" aria-pressed="false">Markers</button><button id="takes-tab" aria-pressed="false">Takes</button><button id="mixer-tab" aria-pressed="false">Mixer</button><button id="cues-tab" aria-pressed="false">Cues</button><button id="timeline-tab" aria-pressed="false">Edit</button></nav>
+ <section class="panel recording-workflow" aria-label="Recording workflow">
+  <div class="workflow-actions"><button id="record-again"><span class="record-dot">●</span> Record Again</button><button id="audition-take">▶ Audition Last Take</button></div>
+  <div id="last-take-summary" class="hint">Record a take to enable these controls.</div>
+  <div class="session-actions"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="save-session">Save Bookmark</button></div>
+  <form id="bookmark-form" class="remote-form" hidden>
+   <label>Bookmark name <input id="bookmark-name" type="text" required maxlength="120" placeholder="e.g. Vocals tracked" autocomplete="off"></label>
+   <label>Notes (optional) <textarea id="bookmark-notes" rows="2" maxlength="2000" placeholder="Session notes"></textarea></label>
+   <div class="form-actions"><button id="bookmark-submit" type="submit">Save Bookmark</button><button id="bookmark-cancel" type="button">Cancel</button></div>
+  </form>
+  <details class="more-settings" id="navigation">
+   <summary>Navigation <span id="play-time">—</span></summary>
+   <div class="navigation-steps"><button id="back-bar" title="Back one bar">−1 bar</button><button id="forward-bar" title="Forward one bar">+1 bar</button><button id="back-time">−10 sec</button><button id="forward-time">+10 sec</button></div>
+   <form id="jump-form" class="jump-form">
+    <select id="jump-mode" aria-label="Jump by"><option value="bar">Bar|Beat</option><option value="time">Time</option></select>
+    <input id="jump-location" type="text" autocomplete="off" inputmode="text" placeholder="4 1 234" title="Bar, beat and optional ticks; use spaces, / or |" aria-label="Location to jump to" required>
+    <button id="jump-go" type="submit">Go</button>
+   </form>
+  </details>
+ </section>
+ <section class="settings panel" aria-label="Recording settings">
+ <div class="roll-settings">
+  <div class="roll-row"><button id="pre-roll" aria-pressed="false">Pre-roll</button><select id="pre-length" aria-label="Pre-roll duration"></select></div>
+  <form id="pre-custom" class="roll-custom" hidden>
+   <label>Bars<input id="pre-bars" type="number" min="0" step="1" inputmode="numeric" required></label>
+   <label>Beats<input id="pre-beats" type="number" min="0" step="1" inputmode="numeric" required></label>
+   <label>Ticks<input id="pre-ticks" type="number" min="0" step="1" inputmode="numeric" required></label>
+   <button type="submit">Set</button><button type="button" id="pre-cancel">Cancel</button>
+  </form>
+  <div class="roll-row"><button id="post-roll" aria-pressed="false">Post-roll</button><select id="post-length" aria-label="Post-roll duration"></select></div>
+  <form id="post-custom" class="roll-custom" hidden>
+   <label>Bars<input id="post-bars" type="number" min="0" step="1" inputmode="numeric" required></label>
+   <label>Beats<input id="post-beats" type="number" min="0" step="1" inputmode="numeric" required></label>
+   <label>Ticks<input id="post-ticks" type="number" min="0" step="1" inputmode="numeric" required></label>
+   <button type="submit">Set</button><button type="button" id="post-cancel">Cancel</button>
+  </form>
+ </div>
+ <div class="quick-settings">
+  <button id="count-in" aria-pressed="false">Count-in</button>
+  <button id="click-record" aria-pressed="false">Rec click</button>
+ </div>
+ <div class="range"><span id="record-range">Range —</span><span id="range-summary">30 min fallback</span></div>
+ <details class="more-settings">
+  <summary>Recording settings</summary>
+  <div class="settings-grid">
+   <div class="setting"><button id="click-play" aria-pressed="false">Play click</button><button id="click-count" aria-pressed="false">Count-in click</button></div>
+   <div class="setting"><button id="merge-midi" aria-pressed="false" title="Turn off to capture separate MIDI takes">Merge MIDI</button></div>
+   <label class="setting">Fallback take length <select id="take-length"><option value="10">10 min</option><option value="30" selected>30 min</option><option value="60">60 min</option></select></label>
+  </div>
+  <p class="hint">Play, then Punch In and Punch Out. A valid range is preserved while playing. An empty range is prepared using the fallback length. Stop ends playback and recording.</p>
+ </details>
+ </section>
+
+ <section id="tracks-panel" class="panel">
+  <div class="track-create-actions"><button id="open-new-track">+ New Track</button><button id="open-auto-gain" aria-expanded="false">Auto Gain</button></div>
+  <form id="new-track-form" class="remote-form" hidden>
+   <label>Track name <input id="new-track-name" required type="text" maxlength="120" placeholder="Lead Vocal" autocomplete="off"></label>
+   <div class="form-grid"><label>Format <select id="new-track-format"><option value="mono">Mono audio</option><option value="stereo">Stereo audio</option><option value="instrument">Instrument</option></select></label>
+   <label>Color <select id="new-track-color"></select></label></div>
+   <label>Input <select id="new-track-input"></select></label>
+   <label class="inline-check"><input id="new-track-arm" type="checkbox"> Record enable new track</label>
+   <div class="form-actions"><button id="new-track-submit" type="submit">Create Track</button><button id="new-track-cancel" type="button">Cancel</button></div>
+  </form>
+  <section id="auto-gain-panel" class="remote-form" aria-label="Auto Gain" hidden>
+   <div id="auto-gain-track" class="hint">Select one track with a compatible input.</div>
+   <label>Listen duration <select id="auto-gain-duration"><option value="0">LUNA default</option><option value="5">5 sec</option><option value="10" selected>10 sec</option><option value="15">15 sec</option><option value="20">20 sec</option></select></label>
+   <div class="form-actions"><button id="auto-gain-start">Start Auto Gain</button><button id="auto-gain-stop">Stop Auto Gain</button></div>
+   <div id="auto-gain-status" role="status" class="hint">Select one track.</div>
+  </section>
+  <div class="tools"><input id="track-search" type="search" placeholder="Find a track" aria-label="Find a track"><label><input type="checkbox" id="armed-only"> Armed only</label></div>
+  <div class="take-tools">
+   <div id="take-selection" class="take-selection">Select tracks for playlists or duplication</div>
+   <div id="take-actions" hidden>
+    <div class="take-buttons"><button id="new-playlist">New Playlist</button><button id="duplicate-track">Duplicate Track (Empty)</button></div>
+    <div id="playlist-controls" class="playlist-controls" hidden>
+     <label for="playlist-select">Active playlist</label><select id="playlist-select" aria-label="Recall a playlist"></select><button id="previous-playlist">Previous</button>
+    </div>
+   </div>
+  </div>
+  <div class="column-header"><span>Track / Input</span><span>Arm</span><span>Input</span></div>
+  <div id="track-list" class="track-list"></div>
+  <div class="input-tools"><label for="input-source" id="input-label">Select an audio track to assign an input</label><select id="input-source" aria-label="Input source" disabled></select><button id="refresh-inputs">Refresh inputs</button></div>
+ </section>
+ <section id="takes-panel" class="panel" hidden>
+  <div class="take-manager">
+   <label>Track <select id="take-track"></select></label>
+   <label>Playlist / Take <select id="take-version"></select></label>
+   <div class="form-actions"><button id="take-recall">Recall Take</button><button id="take-audition">▶ Audition Take</button></div>
+   <form id="take-rename-form" class="timeline-inline-form"><input id="take-rename-name" type="text" maxlength="120" placeholder="Playlist name" aria-label="Playlist name" required><button id="take-rename" type="submit">Rename Playlist</button></form>
+   <form id="take-notes-form" class="remote-form">
+    <label>Rating <select id="take-rating"><option value="0">Unrated</option><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option></select></label>
+    <label>Take notes <textarea id="take-notes" rows="3" maxlength="2000" placeholder="Performance notes"></textarea></label>
+    <button id="take-notes-save" type="submit">Save Rating &amp; Notes</button>
+   </form>
+   <p id="take-manager-status" class="hint">Ratings and notes are stored in the LUNA session.</p>
+  </div>
+ </section>
+ <section id="mixer-panel" class="panel" aria-label="Mixer" hidden>
+  <div class="mix-toolbar"><input id="mix-search" type="search" placeholder="Find a channel" aria-label="Find a mixer channel">
+   <select id="mix-filter" aria-label="Channel filter"><option value="all">All channels</option><option value="tracks">Tracks</option><option value="buses">Buses</option><option value="armed">Armed</option><option value="system">System</option></select></div>
+  <div class="mix-bank"><button id="mix-undo" aria-label="Undo mixer edit">↶</button><button id="mix-redo" aria-label="Redo mixer edit">↷</button><button id="mix-prev" aria-label="Previous channel bank">◀</button><span id="mix-bank-label" aria-live="polite">—</span><button id="mix-next" aria-label="Next channel bank">▶</button></div>
+  <div id="mix-status" class="hint" role="status"></div>
+  <div class="mix-console"><div id="mix-strips" class="mix-strips" aria-label="Channel strips"></div></div>
+  <section id="mix-detail" class="mix-detail" hidden aria-label="Channel details">
+   <div class="mix-detail-header"><h2 id="mix-detail-title">Channel</h2><button id="mix-detail-close">Close</button></div>
+   <h3>Inserts</h3><div id="mix-inserts"></div><div id="mix-insert-status" class="hint" role="status"></div>
+   <h3>Aux sends</h3><div id="mix-sends"></div>
+   <section id="mix-preset-panel">
+    <h3>Track presets</h3><div id="mix-current-preset" class="hint"></div>
+    <form id="mix-preset-search-form" class="mix-preset-search"><input id="mix-preset-search" type="search" placeholder="Search presets" aria-label="Search track presets"><button type="submit">Search</button></form>
+    <select id="mix-presets" aria-label="Choose a track preset"></select>
+    <button id="mix-apply-preset">Apply Preset</button>
+    <p id="mix-preset-status" class="hint">Applying a track preset replaces mixer settings, plug-ins and sends on this channel.</p>
+   </section>
+  </section>
+ </section>
+ <section id="cues-panel" class="panel" aria-label="Cue mixes" hidden>
+  <div class="mix-toolbar"><label for="cue-select">Cue mix</label><select id="cue-select" aria-label="Cue bus"></select><input id="cue-search" type="search" placeholder="Find a channel" aria-label="Find a cue channel"></div>
+  <div id="cue-master"></div><div id="cue-route" class="hint"></div>
+  <div id="cue-metronome"></div>
+  <div class="mix-bank"><button id="cue-prev" aria-label="Previous cue bank">◀</button><span id="cue-bank-label" aria-live="polite">—</span><button id="cue-next" aria-label="Next cue bank">▶</button></div>
+  <div id="cue-status" class="hint" role="status"></div>
+  <div class="mix-console"><div id="cue-strips" class="mix-strips" aria-label="Cue channel strips"></div></div>
+  <section class="cue-presets" aria-label="Saved cue mixes">
+   <form id="cue-save-form"><input id="cue-mix-name" type="text" maxlength="80" placeholder="Mix name" aria-label="Cue mix name" autocomplete="off"><button id="cue-save" type="submit">Save Mix</button></form>
+   <div><select id="cue-presets" aria-label="Saved cue mixes"></select><button id="cue-recall">Recall Mix</button></div>
+   <p id="cue-preset-status" class="hint" role="status">Save and recall mixes in this session while stopped.</p>
+  </section>
+ </section>
+ <section id="timeline-panel" class="panel" aria-label="Edit timeline" hidden>
+  <div class="timeline-tools"><button id="timeline-back" aria-label="Previous time page">◀</button><select id="timeline-zoom" aria-label="Time zoom"><option value="beat">1 beat</option><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8" selected>8 bars</option><option value="16">16 bars</option><option value="32">32 bars</option><option value="64">64 bars</option></select><button id="timeline-forward" aria-label="Next time page">▶</button><button id="timeline-follow" aria-pressed="true">Follow</button><button id="timeline-playhead-button">Playhead</button></div>
+  <div class="timeline-tools"><input id="timeline-search" type="search" placeholder="Find a track" aria-label="Find timeline tracks"><select id="timeline-mode" aria-label="Touch mode"><option value="move" selected>Edit clips</option><option value="navigate">Navigate</option></select><select id="timeline-snap" aria-label="Edit snap"><option value="off">Free</option><option value="bar">Bar</option><option value="beat" selected>Beat</option><option value="1_8">1/8</option><option value="1_16">1/16</option><option value="1_32">1/32</option><option value="1_64">1/64</option></select></div>
+  <div class="mix-bank"><button id="timeline-prev" aria-label="Previous track bank">◀</button><span id="timeline-bank-label" aria-live="polite">—</span><button id="timeline-next" aria-label="Next track bank">▶</button></div>
+  <div id="timeline-section" class="timeline-section" aria-label="Current and next marker">—</div>
+  <p id="timeline-touch-hint" class="hint timeline-touch-hint">Tap a clip to show drag handles.</p>
+  <div id="timeline-stage"><canvas id="timeline-canvas" role="img" aria-label="Session arrangement with track waveforms, MIDI notes, markers and native recording range"></canvas><div id="timeline-playhead" hidden></div></div>
+  <div class="timeline-cursor-row"><span>Cursor <strong id="timeline-cursor">—</strong></span><form id="timeline-cursor-form"><input id="timeline-cursor-input" aria-label="Cursor bar, beat and ticks" placeholder="4 1 234" title="Use spaces, / or | between bar, beat and optional ticks" inputmode="text" autocomplete="off"><button type="submit">Set</button></form></div>
+  <div class="timeline-actions"><button id="timeline-locate">Locate</button><button id="timeline-set-in">Set In</button><button id="timeline-set-out">Set Out</button><button id="timeline-undo" aria-label="Undo timeline edit">↶</button><button id="timeline-redo" aria-label="Redo timeline edit">↷</button></div>
+  <section class="timeline-edit" aria-label="Selected clip actions">
+   <div id="timeline-selection">Tap a clip to select it</div>
+   <div class="timeline-actions"><button id="timeline-move">Move Here</button><button id="timeline-copy">Copy Here</button><button id="timeline-split">Split</button></div>
+   <div class="timeline-actions"><button id="timeline-trim-in">Trim In</button><button id="timeline-trim-out">Trim Out</button><button id="timeline-mute" aria-pressed="false">Mute Clip</button></div>
+   <form id="timeline-gain-form" class="timeline-clip-gain">
+    <label for="timeline-gain">Clip Gain (dB)</label>
+    <button id="timeline-gain-down" type="button" aria-label="Decrease clip gain by 1 dB">−1</button>
+    <input id="timeline-gain" type="number" min="-144" max="48" step="0.1" inputmode="decimal" aria-label="Clip gain in decibels" placeholder="—" required>
+    <button id="timeline-gain-up" type="button" aria-label="Increase clip gain by 1 dB">+1</button>
+    <button id="timeline-gain-apply" type="submit">Set</button>
+   </form>
+   <div id="timeline-fade-readout" class="hint">Fade in — · Fade out —</div>
+   <div class="timeline-actions"><button id="timeline-fade-in">Fade In</button><button id="timeline-fade-out">Fade Out</button><button id="timeline-clear-in">Clear In</button><button id="timeline-clear-out">Clear Out</button></div>
+   <p id="timeline-edit-hint" class="hint">Set the cursor inside the clip and tap Fade In or Fade Out. Drag the white edge handles to trim or the amber handles to fade.</p>
+   <details class="timeline-extra" id="timeline-fades-details">
+    <summary>Crossfades &amp; curves</summary>
+    <div class="timeline-edit-grid"><label>Shape <select id="timeline-fade-shape"><option value="log">Logarithmic</option><option value="linear">Linear</option><option value="equal_power">Equal power</option></select></label><label>Curvature <input id="timeline-fade-curve" type="number" min="-1" max="1" step="0.1" value="0" inputmode="decimal"></label></div>
+    <button id="timeline-apply-curve" class="timeline-full">Apply Curve to Fades</button>
+    <div class="timeline-edit-grid"><label>Adjacent edit <select id="timeline-crossfade-edge"><option value="after">After clip</option><option value="before">Before clip</option></select></label><label>Length (ms) <input id="timeline-crossfade-ms" type="number" min="1" step="1" value="20" inputmode="numeric" required></label><label>Alignment <select id="timeline-crossfade-align"><option value="center">Centered</option><option value="before">Before edit</option><option value="after">After edit</option></select></label></div>
+    <div class="timeline-actions"><button id="timeline-crossfade">Crossfade</button><button id="timeline-clear-crossfade">Clear Crossfade</button></div><p id="timeline-crossfade-status" class="hint">Select adjoining audio clips.</p>
+   </details>
+   <details class="timeline-extra" id="timeline-more-details">
+    <summary>More clip edits</summary>
+    <form id="timeline-rename-form" class="timeline-inline-form"><input id="timeline-clip-name" type="text" maxlength="120" placeholder="Clip name" aria-label="Clip name" required><button id="timeline-rename" type="submit">Rename Clip</button></form>
+    <form id="timeline-playlist-form" class="timeline-inline-form"><input id="timeline-playlist-name" type="text" maxlength="120" placeholder="Active playlist name" aria-label="Active playlist name" required><button id="timeline-playlist-rename" type="submit">Rename Playlist</button></form>
+    <div class="timeline-actions"><button id="timeline-cut">Cut</button><button id="timeline-clipboard-copy">Copy</button><button id="timeline-paste">Paste</button><button id="timeline-duplicate">Duplicate</button><button id="timeline-delete" class="timeline-delete">Delete</button></div>
+    <label class="timeline-destination">Destination track <select id="timeline-destination" aria-label="Destination track"></select></label>
+    <div class="timeline-actions"><button id="timeline-move-track">Move to Track</button><button id="timeline-copy-track">Copy to Track</button></div>
+    <p id="timeline-clipboard-status" class="hint">Copy or cut an isolated clip, choose a destination and set the cursor before pasting.</p>
+    <div class="timeline-edit-grid"><label>Nudge step <select id="timeline-nudge-step"><option value="1_16">1/16 note</option><option value="1_64">1/64 note</option><option value="tick">1 tick</option><option value="beat">Beat</option><option value="bar">Bar</option></select></label><label>Slip step (ms) <input id="timeline-slip-ms" type="number" min="0.1" step="0.1" value="10" inputmode="decimal"></label></div>
+    <div class="timeline-actions"><button id="timeline-nudge-left">Nudge ◀</button><button id="timeline-nudge-right">Nudge ▶</button><button id="timeline-slip-left">Slip ◀</button><button id="timeline-slip-right">Slip ▶</button></div>
+    <div class="timeline-actions"><button id="timeline-heal-prev">Heal Previous</button><button id="timeline-heal-next">Heal Next</button></div>
+    <p class="hint">Slip moves audio inside the clip. Heal joins adjacent pieces that continue the same source.</p>
+   </details>
+   <div id="timeline-status" class="hint" role="status"></div>
+  </section>
+ </section>
+ <section id="markers-panel" class="panel" hidden>
+  <div class="tools"><input id="marker-search" type="search" placeholder="Find a marker" aria-label="Find a marker"><button id="prev-marker">Previous</button><button id="next-marker">Next</button></div>
+  <section class="punch-panel" aria-label="Automatic punch range">
+   <h2>Automatic Punch</h2>
+   <div class="punch-points">
+    <label for="punch-in">Punch In <select id="punch-in" aria-label="Punch in marker"></select></label>
+    <label for="punch-out">Punch Out <select id="punch-out" aria-label="Punch out marker"></select></label>
+   </div>
+   <div id="punch-summary" class="hint">Choose two markers.</div>
+   <div class="punch-actions"><button id="set-punch-range">Set Range</button><button id="record-punch">Punch Record</button><button id="record-loop-punch">Loop Record</button></div>
+   <p class="hint">Punch Record records one pass. Loop Record repeats the marker range and saves native takes. Pre-roll plays before the first pass; post-roll applies to single-pass recording. Turn off Merge MIDI in Recording settings for separate MIDI takes.</p>
+  </section>
+  <form id="marker-form" class="marker-form">
+   <label for="marker-name">New marker · <span id="marker-position">—</span></label>
+   <div><input id="marker-name" type="text" placeholder="Marker name" autocomplete="off"><button id="add-marker" type="submit">Add Marker</button></div>
+  </form>
+  <form id="marker-editor" class="marker-form marker-editor" hidden>
+   <label for="edit-marker-name">Edit marker · <span id="edit-marker-position">—</span></label>
+   <div><input id="edit-marker-name" type="text" placeholder="Marker name" autocomplete="off"><select id="edit-marker-color" aria-label="Marker color"></select></div>
+   <div class="marker-editor-actions"><button id="save-marker" type="submit">Save Marker</button><button id="cancel-marker" type="button">Done</button></div>
+  </form>
+  <div id="marker-list"></div>
+ </section>
+</main>
+<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="timeline.js"></script><script src="main.js"></script></body></html>

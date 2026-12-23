@@ -1,0 +1,154 @@
+# LUNA Remote Control — User Guide
+
+**R-McG · v1.0.0**
+
+Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
+
+## Get connected
+
+**Requirements:** LUNA 3.1.4 or later with Open on Device available, an open LUNA session, and a phone, tablet or another computer on the same trusted local network. Tested on iPhone and iPad. Android Chrome and other browsers may work but have not been device-tested.
+
+![Open on Device and pairing workflow](images/pairing.svg)
+
+1. Download the `LUNA-Remote-Control-1.0.0.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
+2. Open a session in LUNA and choose **Add Ons → Open on Device**.
+3. Scan the QR code with your device's camera or open the provided link in its browser.
+4. Enter the four-digit code shown on your device into LUNA's Pair Device prompt. Choose **LUNA Remote Control** on the paired device.
+
+The device controls your open LUNA session. Recording and playback take place on the LUNA computer, through its audio interface and studio monitoring. Pair devices you trust and remove access in LUNA's Add Ons device settings when it is no longer needed.
+
+## Record yourself
+
+### Set up the track
+
+![REC and IN track controls in a demonstration session](images/track-controls-example.png)
+
+- Open **Tracks**. Search by track name. Tap **REC** to arm the desired tracks and **IN** to enable or disable forced input monitoring. A checkbox selects a track for operations such as playlist creation or duplication.
+- If necessary, select an audio track and assign an available input using **Input source**. Check the armed-track summary and input errors before recording.
+- Set pre-roll, post-roll and count-in. Tap the roll controls to enable them, and choose a duration or enter custom bars, beats and ticks. Choose when the click should play in Recording settings.
+- Use **New Track** to create mono or stereo audio or an instrument track, name and color it, and optionally assign an input and arm it.
+- Select a track and open **Auto Gain** to start a measurement on supported hardware. Finish or stop Auto Gain before starting a take.
+
+### Make a take
+
+1. Tap the main Bar & Beat digits and enter a location such as `32 1`. Tap **Locate**. You may also use a marker.
+2. Tap **Record** and perform. With Loop off and the play start outside the current recording range, LUNA Remote Control prepares a fallback range using the minutes selected in Recording settings.
+3. Tap **Stop** when finished. Track record enables remain set.
+4. Tap **Record Again** for a fresh recording on empty playlists at the previous recording start and range. Use **Audition Last Take** to play the most recent captured clips.
+
+The last-take actions refer to the last recording captured from the currently connected controller session. After reopening the controller, record another take to make them available. If forced input monitoring is enabled, turn it off when you want to hear playback.
+
+## Expand the tracking display
+
+![Tracking view controls in portrait and landscape](images/tracking-view.svg)
+
+Tap **Expand** beside the application title for a screen-fitting counter with transport. Rotate the device for portrait or landscape use. Tap **Standard** to return to your previous view.
+
+- **Start** returns to the arrangement start. **Stop**, **Play**, **Record**, **Loop** and **Mark** remain available.
+- Change the digit color using **Color**. The visual metronome flashes white on beat one and red on other beats.
+- Tap the counter while stopped, type a bar and beat with optional ticks, and tap **Locate**.
+- `32 1`, `32/1` and `32|1` all locate bar 32, beat 1. `32 1 234` adds 234 display ticks.
+- **ARM** toggles LUNA's Accelerated Realtime Monitoring when the host is in Apollo mode and stopped.
+
+## Manual punch, automatic punch and loop recording
+
+### Manual punch
+
+Arm the track, tap **Play**, then tap **Punch In** at the desired point. Tap **Punch Out** to end capture, and **Stop** to stop playback. For an existing recording range, make sure the playhead is within that range.
+
+### Automatic punch
+
+![Marker-based punch and repeated range](images/recording-range.svg)
+
+1. In **Markers**, create or choose two markers. You can drop a marker during playback using **Mark** in the transport, then edit its name and color.
+2. Select those markers in **Punch In** and **Punch Out**. Tap **Set Range** to place LUNA's native recording marks.
+3. Arm the required tracks. Tap **Punch Record** for one pass or **Loop Record** to repeat the selected range.
+4. LUNA handles count-in, pre-roll and the native recording boundaries. Post-roll applies to single-pass recording.
+
+For general loop recording, set a valid range in LUNA or from Edit using **Set In** and **Set Out**, enable Loop, then tap **Loop Rec**. Native audio loop passes become Take versions. Turn off Merge MIDI when recording separate MIDI takes.
+
+## Manage takes and tracks
+
+- In **Tracks**, select one or more tracks and tap **New Playlist** to create empty versions. Existing clips remain in the previous playlists.
+- Use **Duplicate Track (Empty)** to copy selected tracks' routing, plug-ins and I/O without clips or automation. The new tracks become selected, unarmed and with input monitoring off.
+- In **Takes**, choose a track and playlist or take. **Recall Take** switches the active version. **Audition Take** selects it and plays its clip range.
+- Rename the selected playlist directly. Rate takes and write notes, then tap **Save Rating & Notes**. Ratings and notes are stored in the LUNA session and follow the specific playlist.
+- Tap **Save Bookmark** for a named native session restore point. LUNA already auto-saves ordinary changes; the bookmark is available through its version-opening workflow.
+
+## Edit the arrangement
+
+Open **Edit** for audio waveforms, MIDI clips, markers and the live playhead. Select a track bank or search by name. Use the time-page arrows or swipe in **Navigate** mode, and zoom from a beat to 64 bars. **Follow** pages the view as playback advances.
+
+![A selected clip with visible grip colors in a demo arrangement](images/edit-timeline-example.png)
+
+![Blue move, white trim, amber fades and the edit cursor](images/edit-handles.svg)
+
+While stopped, select a clip. In **Edit clips** mode, drag its body to move. The blue grip also moves the piece. Drag the white edge grips to shorten or extend within available source audio, or drag the amber upper grips to create or adjust fades. A vertical swipe scrolls the page. **Navigate** mode makes a swipe over the body scroll the timeline instead.
+
+| Control | Action |
+| --- | --- |
+| Move Here / Copy Here | Move or copy the selected visible clip piece to the edit cursor |
+| Split | Separate at the cursor |
+| Trim In / Trim Out | Shorten a fully visible clip to the cursor |
+| Fade In / Fade Out | Make a fade from the actual clip boundary to the cursor |
+| Clear In / Clear Out | Remove the corresponding plain fade |
+| Clip Gain | Enter static dB gain or use the −1/+1 dB buttons |
+| Mute Clip | Toggle clip mute |
+| Set In / Set Out | Set the native loop or punch marks independently from the playhead |
+| Undo / Redo | LUNA's native edit history |
+
+Tap a blank part of the arrangement or enter an exact cursor location to position the edit cursor independently. Tap the ruler while stopped or use **Locate** to move the playhead. The snap menu applies to touch edits, while typed bar, beat and tick positions remain exact.
+
+### Crossfades and curves
+
+Expand **Crossfades & curves**. Select an audio clip next to another audio clip, choose the edit before or after it, enter the fade length in milliseconds and choose centered, before or after alignment. Tap **Crossfade**.
+
+Both audio sources must have enough material to cover the chosen alignment. If LUNA reports insufficient source audio, shorten the crossfade or use another alignment. Choose linear, equal-power or logarithmic shape and curvature, then apply the curve to existing fades. Clear Crossfade removes the two halves.
+
+### More clip edits
+
+Expand **More clip edits** to access:
+
+- Rename Clip and Rename Playlist.
+- Cut, Copy, Paste, Duplicate and Delete. Select the destination track and position the cursor for Paste. Duplicate places a copy immediately after the selected audible piece.
+- Move to Track and Copy to Track. Choose a compatible destination track and position the cursor.
+- Nudge left or right by the chosen grid step.
+- Slip left or right by the selected millisecond step, moving audio inside its original clip boundaries.
+- Heal Previous or Heal Next to join adjoining pieces that continue the same source audio.
+
+Whole-clip operations require a fully visible clip. Native Cut, Copy, clip gain and Slip require an isolated audio or compatible clip to avoid unintentionally editing hidden overlapping clips. Cross-track moves require compatible track types and stem formats. Edit actions follow LUNA's native undo behavior.
+
+## Mix remotely
+
+![Mixer channel strips and bank controls](images/mixer-controls.svg)
+
+Open **Mixer** for track and bus faders, stereo or mono pans, mute, solo and live meters. Main Output appears in the channel banks.
+
+- Swipe across the strips to scroll. Swipe again at an edge to switch banks, swipe the bank number directly, or use the arrows.
+- Search, filter all channels/tracks/buses/armed/system channels, and expand or collapse folders in All channels.
+- Drag faders or pan controls for native continuous edits. Double-tap or double-click to reset a control to LUNA's default.
+- Tap **FX / Sends** for the loaded plug-ins, native bypass/enable switches, existing aux sends and compatible track presets. Applying a track preset while stopped replaces channel mixer, plug-in and send settings.
+
+## Create a headphone cue mix
+
+![Independent main and headphone cue paths](images/cue-routing.svg)
+
+Open **Cues** and choose the desired cue bus. Set the cue output level and mute, then each channel's cue level, pan, mute, pre-fader and send-enable controls where available. The cue-specific metronome and count-in controls change their send to the chosen cue; Metronome · Main controls the main click.
+
+Assign the cue bus to a headphone or compatible hardware output in LUNA. The remote indicates an unassigned output. Hardware cue monitoring depends on the host configuration.
+
+While stopped, give the mix a name and tap **Save Mix**. Choose the saved mix and tap **Recall Mix** to restore its cue bus and channel settings. Mixes are stored with the LUNA session and selected cue. Newly added tracks retain their settings, and unavailable tracks are skipped.
+
+## Troubleshooting
+
+| Situation | Check |
+| --- | --- |
+| The phone cannot connect | Confirm both devices can reach each other on the same network. Guest/hotel Wi-Fi may isolate devices; use a trusted private network or hotspot and create a new pairing link. |
+| Record is unavailable | Arm a valid audio or instrument track, assign its input, check input errors and stop any ongoing Auto Gain measurement. |
+| No headphone audio | Confirm LUNA's cue routing and the actual interface or headphone connection. |
+| ARM is unavailable | ARM requires Apollo mode. Other audio engines still support the regular remote controls. |
+| Clip grips are missing | Stop playback and record, select the clip in Edit and zoom in if a boundary is off-screen. Frozen or overlapping clips limit certain edits. |
+| Browser disconnects during capture | LUNA may continue recording. Reconnect and check the actual transport before taking another action. |
+| Android | Use a compatible browser on the local network; Android compatibility is currently unverified. |
+
+**Privacy and data:** LUNA Remote Control uses LUNA's pairing gateway and the SDK's native session connection. It has no external service, telemetry or additional account requirement. The illustrations use demonstration sessions or diagrams.

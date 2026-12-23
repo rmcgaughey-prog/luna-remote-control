@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img" aria-labelledby="title desc">
+<title id="title">Automatic punch and loop recording range</title><desc id="desc">Pre-roll plays before punch in, recording captures the selected marker range, and post-roll plays after punch out on a single pass. Loop recording repeats the selected range and creates take versions.</desc>
+<rect width="1040" height="340" rx="16" fill="#191d20"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#e6eef2">
+<text x="28" y="38" font-size="23" font-weight="bold">Set two markers. Record the section.</text>
+<rect x="37" y="96" width="966" height="106" rx="6" fill="#252c30" stroke="#4e5b63"/>
+<rect x="56" y="124" width="186" height="52" fill="#435666"/><rect x="242" y="124" width="556" height="52" fill="#8b3737"/><rect x="798" y="124" width="186" height="52" fill="#435666"/>
+<g font-size="16" font-weight="bold" text-anchor="middle"><text x="149" y="155">PRE-ROLL</text><text x="520" y="155">RECORDING RANGE</text><text x="891" y="155">POST-ROLL</text></g>
+<path d="M242 91v111 M798 91v111" stroke="#ffbb49" stroke-width="3"/>
+<path d="M242 85l-9 10h18z M798 85l-9 10h18z" fill="#ffbb49"/>
+<text x="242" y="75" text-anchor="middle" font-size="15" fill="#ffcf76">PUNCH IN MARKER</text>
+<text x="798" y="75" text-anchor="middle" font-size="15" fill="#ffcf76">PUNCH OUT MARKER</text>
+<path d="M798 216v28H242v-20" fill="none" stroke="#73cb91" stroke-width="2.5"/><path d="M242 217l-7 12h14z" fill="#73cb91"/>
+<text x="520" y="264" fill="#86d6a1" text-anchor="middle" font-size="15" font-weight="bold">Loop Record repeats the marker range</text>
+<g font-size="13" fill="#cbd6dd" text-anchor="middle"><text x="520" y="285">Native LUNA take versions are created on repeated audio passes.</text><text x="520" y="308">For a single pass, LUNA plays any enabled post-roll after the punch-out point.</text></g>
+</g></svg>

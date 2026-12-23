@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="340" viewBox="0 0 1050 340" role="img" aria-labelledby="title desc">
+<title id="title">Pair LUNA Remote with your device</title><desc id="desc">Open on Device inside LUNA, scan its QR or open the link on the device, and enter the device's four-digit pairing code in LUNA.</desc>
+<rect width="1050" height="340" rx="18" fill="#191c1f"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#e6eef3">
+<text x="28" y="36" font-size="23" font-weight="bold">Connect to your LUNA session</text>
+<g transform="translate(24 58)">
+<rect width="310" height="251" rx="10" fill="#282d30" stroke="#475057"/>
+<rect x="24" y="26" width="262" height="114" rx="6" fill="#151819" stroke="#738793"/>
+<rect x="24" y="26" width="262" height="25" rx="6" fill="#343b3f"/>
+<text x="36" y="43" font-size="13" font-weight="bold">LUNA · Add Ons</text>
+<rect x="47" y="64" width="215" height="48" rx="5" fill="#384b5a" stroke="#8fabbc"/>
+<text x="154" y="94" text-anchor="middle" font-size="17" font-weight="bold">Open on Device…</text>
+<path d="M116 140h77l12 9h-101z" fill="#7c8b93"/>
+<text x="24" y="180" font-size="18" font-weight="bold">On the LUNA computer</text>
+<text x="24" y="206" font-size="14" fill="#bbc7ce">Open a session and select</text>
+<text x="24" y="227" font-size="14" fill="#bbc7ce">Add Ons → Open on Device.</text>
+</g>
+<g transform="translate(370 58)">
+<rect width="310" height="251" rx="10" fill="#282d30" stroke="#475057"/>
+<rect x="77" y="15" width="155" height="141" rx="12" fill="#111517" stroke="#8598a4" stroke-width="2"/>
+<rect x="89" y="30" width="131" height="111" rx="5" fill="#22292d"/>
+<text x="154.5" y="54" font-size="13" text-anchor="middle" font-weight="bold">Pair Device</text>
+<g fill="#e1c269"><rect x="103" y="69" width="20" height="30" rx="3"/><rect x="130" y="69" width="20" height="30" rx="3"/><rect x="157" y="69" width="20" height="30" rx="3"/><rect x="184" y="69" width="20" height="30" rx="3"/></g>
+<g fill="#151819" font-size="16" font-family="monospace" text-anchor="middle"><text x="113" y="90">•</text><text x="140" y="90">•</text><text x="167" y="90">•</text><text x="194" y="90">•</text></g>
+<text x="154.5" y="123" font-size="11" text-anchor="middle" fill="#bcc8ce">4-digit code</text>
+<text x="24" y="180" font-size="18" font-weight="bold">On your device</text>
+<text x="24" y="206" font-size="14" fill="#bbc7ce">Scan LUNA's QR or open the link.</text>
+<text x="24" y="227" font-size="14" fill="#bbc7ce">Your browser shows a code.</text>
+</g>
+<g transform="translate(716 58)">
+<rect width="310" height="251" rx="10" fill="#282d30" stroke="#475057"/>
+<rect x="28" y="25" width="254" height="116" rx="6" fill="#181c1e" stroke="#8299a7"/>
+<text x="155" y="46" font-size="14" text-anchor="middle" font-weight="bold">Pair Device in LUNA</text>
+<rect x="53" y="59" width="207" height="32" rx="4" fill="#343d43" stroke="#738793"/>
+<text x="156" y="80" font-size="17" text-anchor="middle" fill="#e1c269">Enter device code</text>
+<rect x="104" y="100" width="102" height="27" rx="4" fill="#255c40" stroke="#69da85"/>
+<text x="155" y="118" font-size="13" text-anchor="middle" font-weight="bold">Pair</text>
+<text x="24" y="180" font-size="18" font-weight="bold">Confirm and open</text>
+<text x="24" y="206" font-size="14" fill="#bbc7ce">Enter the device code in LUNA.</text>
+<text x="24" y="227" font-size="14" fill="#bbc7ce">Choose LUNA Remote on the device.</text>
+</g>
+<g fill="#e1c269"><path d="M341 173h20v-7l9 10-9 10v-7h-20z"/><path d="M687 173h20v-7l9 10-9 10v-7h-20z"/></g>
+</g></svg>

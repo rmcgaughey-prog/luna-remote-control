@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="320" viewBox="0 0 1040 320" role="img" aria-labelledby="title desc">
+<title id="title">Main mixer and independent headphone cues</title><desc id="desc">Each channel's main fader feeds the main output. Each cue send separately feeds the chosen cue bus, which is routed to a headphone or hardware output in LUNA.</desc>
+<rect width="1040" height="320" rx="16" fill="#191d20"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#e6eef2">
+<text x="28" y="38" font-size="23" font-weight="bold">Build a headphone mix independently</text>
+<rect x="35" y="94" width="190" height="142" rx="8" fill="#2f3b42" stroke="#8498a4"/>
+<text x="130" y="120" text-anchor="middle" font-size="18" font-weight="bold">Lead Vocal</text>
+<path d="M96 140v69 M166 140v69" stroke="#9eb2bd" stroke-width="5" stroke-linecap="round"/>
+<rect x="82" y="161" width="28" height="12" rx="3" fill="#d1e1e9"/><rect x="152" y="179" width="28" height="12" rx="3" fill="#f7bc52"/>
+<g font-size="12" text-anchor="middle"><text x="96" y="226">Main</text><text x="166" y="226">Cue</text></g>
+<g stroke-width="3" fill="none"><path d="M225 133h77v-33h70" stroke="#9fc0d6"/><path d="M225 203h77v32h70" stroke="#f7bc52"/></g>
+<g fill="#9fc0d6"><path d="M372 100l-12-7v14z"/></g><g fill="#f7bc52"><path d="M372 235l-12-7v14z"/></g>
+<rect x="377" y="66" width="232" height="70" rx="7" fill="#304653" stroke="#9fc0d6"/><text x="493" y="94" text-anchor="middle" font-size="17" font-weight="bold">Main Output</text><text x="493" y="116" font-size="13" fill="#d0dee4" text-anchor="middle">Mixer view</text>
+<rect x="377" y="201" width="232" height="70" rx="7" fill="#50462b" stroke="#f7bc52"/><text x="493" y="230" text-anchor="middle" font-size="17" font-weight="bold">Cue 1</text><text x="493" y="252" font-size="13" fill="#f1deae" text-anchor="middle">Cues view · saved mixes</text>
+<path d="M609 100h150 M609 235h150" stroke="#a5b4bf" stroke-width="3"/><path d="M759 100l-12-7v14z M759 235l-12-7v14z" fill="#a5b4bf"/>
+<rect x="765" y="66" width="238" height="70" rx="7" fill="#293237" stroke="#5b737f"/><text x="884" y="94" text-anchor="middle" font-size="17" font-weight="bold">Studio monitors</text><text x="884" y="116" text-anchor="middle" font-size="13" fill="#becbd2">Host hardware</text>
+<rect x="765" y="201" width="238" height="70" rx="7" fill="#293237" stroke="#5b737f"/><text x="884" y="230" text-anchor="middle" font-size="17" font-weight="bold">Headphones</text><text x="884" y="252" text-anchor="middle" font-size="13" fill="#becbd2">Assign cue output in LUNA</text>
+<text x="520" y="299" text-anchor="middle" font-size="13" fill="#becbd2">Adjust cue levels, pan, mute, pre-fader and click without changing the main mix.</text>
+</g></svg>

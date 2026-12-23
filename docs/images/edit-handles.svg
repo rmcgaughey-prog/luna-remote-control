@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="410" viewBox="0 0 1040 410" role="img" aria-labelledby="title desc">
+<title id="title">LUNA Remote Edit clip handles</title><desc id="desc">Blue move grip, white trim handles, amber fade handles and dashed blue edit cursor. Fade In and Fade Out operate from the selected clip edge to the edit cursor.</desc>
+<rect width="1040" height="410" rx="16" fill="#171b1d"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#e8edf1">
+<text x="28" y="38" font-size="24" font-weight="bold">Edit with your finger</text>
+<text x="28" y="62" font-size="14" fill="#bac6cc">Select a clip in the Edit view. Its colored grips appear.</text>
+<rect x="30" y="105" width="980" height="174" rx="8" fill="#202729" stroke="#52626a"/>
+<rect x="30" y="105" width="114" height="174" rx="8" fill="#2b3236"/>
+<text x="45" y="133" font-size="12" fill="#b2c3cb">TRACK</text><rect x="30" y="155" width="5" height="112" fill="#78b49d"/>
+<text x="44" y="183" font-size="16" font-weight="bold">Guitar</text><text x="44" y="203" font-size="13" fill="#aab9c1">Audio</text>
+<g stroke="#455259"><path d="M144 105v174 M290 105v174 M436 105v174 M582 105v174 M728 105v174 M874 105v174"/></g>
+<g font-size="12" fill="#d8e1e7"><text x="151" y="125">1</text><text x="297" y="125">2</text><text x="443" y="125">3</text><text x="589" y="125">4</text><text x="735" y="125">5</text><text x="881" y="125">6</text></g>
+<rect x="236" y="148" width="565" height="112" rx="3" fill="#344e58" stroke="#c2e3ff" stroke-width="2.5"/>
+<text x="249" y="166" font-size="13" font-weight="bold">Acoustic guitar</text>
+<path d="M240 207 Q270 180 298 207 T356 207 T414 207 T472 207 T530 207 T588 207 T646 207 T704 207 T762 207 T799 207 Q780 237 762 207 T704 207 T646 207 T588 207 T530 207 T472 207 T414 207 T356 207 T298 207 T240 207" fill="#78b49d"/>
+<path d="M236 251L309 149 M728 149L801 251" stroke="#f7bc52" stroke-width="2" fill="none"/>
+<g fill="#f7bc52" stroke="#16191b" stroke-width="2"><path d="M309 151l10 10-10 10-10-10z"/><path d="M728 151l10 10-10 10-10-10z"/></g>
+<g fill="#e8f3fa" stroke="#151819"><rect x="229" y="236" width="14" height="22" rx="2"/><rect x="794" y="236" width="14" height="22" rx="2"/></g>
+<g stroke="#44525b" stroke-width="2"><path d="M233 241v12m4-12v12m561-12v12m4-12v12"/></g>
+<rect x="508" y="196" width="22" height="15" rx="2" fill="#97c8f1" stroke="#111517"/><g fill="#34495b"><circle cx="513" cy="203" r="1.3"/><circle cx="519" cy="203" r="1.3"/><circle cx="525" cy="203" r="1.3"/></g>
+<path d="M582 105v174" stroke="#84c6ff" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M175 105v174" stroke="#ff6157" stroke-width="2"/>
+<g font-size="14" font-weight="bold">
+<path d="M309 151V80h-98" fill="none" stroke="#f7bc52" stroke-width="2"/><text x="205" y="86" text-anchor="end" fill="#f7bc52">Amber: fade in / out</text>
+<path d="M519 211v83" fill="none" stroke="#97c8f1" stroke-width="2"/><text x="519" y="314" text-anchor="middle" fill="#97c8f1">Blue: move</text>
+<path d="M801 257v35h99" fill="none" stroke="#e8f3fa" stroke-width="2"/><text x="904" y="297" fill="#e8f3fa">White: trim</text>
+<path d="M582 113V81h126" fill="none" stroke="#84c6ff" stroke-width="2"/><text x="715" y="87" fill="#84c6ff">Edit cursor</text>
+</g>
+<rect x="29" y="337" width="982" height="48" rx="6" fill="#2d363b"/>
+<text x="47" y="357" font-size="14" font-weight="bold">Exact edits</text><text x="47" y="376" font-size="13" fill="#c3cdd2">Set the cursor inside a clip and tap Split, Trim In / Out or Fade In / Out. Use the snap grid or enter an exact location.</text>
+</g></svg>
