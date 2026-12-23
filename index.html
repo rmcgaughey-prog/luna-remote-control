@@ -3,7 +3,7 @@
 <title>LUNA Remote Control — R-McG</title><link rel="stylesheet" href="luna-tokens.css"><link rel="stylesheet" href="remote.css"></head>
 <body>
 <header class="top">
- <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.1.0</span><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
+ <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.2.0</span><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
  <div class="connection"><span id="connection-dot"></span><span id="session-name">Connecting to LUNA…</span><span id="state">OFFLINE</span></div>
  <div class="counter" id="counter-locate" role="button" tabindex="0" aria-label="Enter a bar, beat and optional tick to locate" aria-expanded="false" aria-controls="counter-location-form" title="Tap to enter a location">
   <div class="digits"><div id="bar" class="number" role="img" aria-label="Bar unavailable"></div><span>BAR</span></div>
@@ -27,6 +27,32 @@
 </header>
 <main>
  <nav class="tabs" aria-label="Views"><button id="tracks-tab" aria-pressed="true">Tracks</button><button id="markers-tab" aria-pressed="false">Markers</button><button id="takes-tab" aria-pressed="false">Takes</button><button id="mixer-tab" aria-pressed="false">Mixer</button><button id="cues-tab" aria-pressed="false">Cues</button><button id="timeline-tab" aria-pressed="false">Edit</button></nav>
+ <section class="panel setup-section" aria-label="Studio setup and User Prefs">
+  <details id="setup-panel">
+   <summary>Setup <span id="setup-summary">User Prefs</span></summary>
+   <div id="setup-library">
+    <label class="setup-select" for="setup-profile">User Prefs <select id="setup-profile" aria-label="Saved User Prefs profile"><option value="">No saved profiles</option></select></label>
+    <div id="setup-count" class="hint"></div>
+    <div class="setup-actions"><button id="setup-apply" type="button">Apply Profile</button><button id="setup-refresh" type="button">Refresh</button></div>
+    <div class="setup-actions"><button id="setup-capture" type="button">Capture Current</button><button id="setup-new" type="button">New Profile</button><button id="setup-edit" type="button">Edit Profile</button></div>
+    <p class="hint">Profiles are shared with User Prefs across sessions. Recall while stopped. LUNA-wide settings affect the entire app.</p>
+    <p id="setup-status" class="hint" role="status"></p>
+    <details id="setup-details" class="setup-details">
+     <summary>Saved Settings</summary>
+     <table class="setup-table"><thead><tr><th scope="col">Setting</th><th scope="col">Profile</th><th scope="col">In LUNA</th></tr></thead><tbody id="setup-detail-rows"></tbody></table>
+    </details>
+   </div>
+   <form id="setup-editor" class="remote-form setup-editor" hidden>
+    <h3 id="setup-editor-title">New Profile</h3>
+    <label>Profile name <input id="setup-name" maxlength="64" required type="text" autocomplete="off" placeholder="e.g. Vocal tracking"></label>
+    <p class="hint">Choose the settings you want to recall. Keep current leaves a setting untouched. Roll length accepts bars or bars | beats | ticks.</p>
+    <div id="setup-fields"></div>
+    <p id="setup-form-message" class="hint" role="status"></p>
+    <div class="setup-actions"><button id="setup-save" type="submit">Save Profile</button><button id="setup-cancel" type="button">Cancel</button></div>
+    <button id="setup-delete" class="setup-delete" type="button" hidden>Delete Profile</button>
+   </form>
+  </details>
+ </section>
  <section id="track-focus-panel" class="panel track-focus-panel" aria-label="Track View">
   <details id="track-focus">
    <summary>Track View <span id="focus-summary">All Tracks</span></summary>
@@ -243,4 +269,4 @@
   <div id="marker-list"></div>
  </section>
 </main>
-<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="timeline.js"></script><script src="main.js"></script></body></html>
+<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="timeline.js"></script><script src="main.js"></script></body></html>

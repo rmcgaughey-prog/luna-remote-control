@@ -216,3 +216,27 @@ body.counter-expanded.expanded-tiny .armed{max-height:18px}
 .focus-channel button { flex: none; min-width: 61px; padding: 5px 8px; }
 .focus-wide { width: 100%; margin-top: 6px; }
 .focus-save-form input { flex: 1; min-width: 0; padding: 6px 8px; font-size: 16px; background: var(--field); border: 1px solid var(--line); border-radius: 4px; }
+
+/* Studio Setup stays collapsed during tracking; its profile editor uses native controls. */
+.setup-section { margin-top: 5px; padding: 6px 8px; }
+.setup-section details > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.setup-section details > summary::before { content: '▸'; color: var(--luna-list-color-text-detail); }
+.setup-section details[open] > summary::before { content: '▾'; }
+.setup-section summary span { margin-left: auto; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--luna-list-color-text-detail); font-weight: 400; }
+.setup-select { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.setup-select select { flex: 1; width: 0; min-height: 44px; padding: 6px; font-size: 16px; }
+.setup-actions { display: flex; gap: 6px; margin: 6px 0; }
+.setup-actions button { flex: 1; min-width: 0; min-height: 44px; padding: 6px; font-size: 12px; }
+.setup-actions #setup-apply:not(:disabled) { background: #344858; border-color: #7990a0; }
+.setup-details, .setup-group { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 4px; }
+.setup-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 12px; }
+.setup-table th, .setup-table td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+.setup-table th:first-child { width: 43%; }
+.setup-match { color: #79d99a; }
+.setup-error, #setup-form-message { color: #ff9c91; }
+.setup-editor h3 { margin: 0; font-size: 15px; }
+.setup-editor label.setup-field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.setup-field > span { overflow-wrap: anywhere; }
+.setup-field small { display: block; color: var(--luna-list-color-text-detail); font-size: 11px; font-weight: normal; }
+.setup-field select, .setup-field input { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; padding: 5px; }
+.setup-delete { width: 100%; color: #ff9c91; }

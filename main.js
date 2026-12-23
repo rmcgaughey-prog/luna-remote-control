@@ -24,6 +24,7 @@ const consoleOptions={
   trackAllowed:(channel,keepArmed=false)=>trackFocus.allows(channel,keepArmed),
   trackViewFocused:()=>!!trackFocus.state&&trackFocus.state.mode!=='all'
 };
+const profileSetup=new RemoteUserPrefs(consoleOptions);
 const trackFocus=new RemoteTrackFocus({...consoleOptions,changed:()=>{
   for(const row of rows.values())renderRow(row);
   mixer.focusChanged();
@@ -161,6 +162,7 @@ function renderTransport() {
   if(online&&!counterExpanded&&!$('timeline-panel').hidden)timelineView.activate(session);
   timelineView.renderControls();
   trackFocus.renderAvailability();
+  profileSetup.renderAvailability();
   for(const b of $('marker-list').querySelectorAll('.marker-row'))b.disabled=!idle;
   for(const b of $('marker-list').querySelectorAll('.marker-edit'))b.disabled=changing;
 }
@@ -909,7 +911,7 @@ function applyColor(value){
 try{applyColor(localStorage.getItem('luna-remote.color'));}catch{applyColor('amber');}
 $('counter-color').addEventListener('change',()=>{const value=$('counter-color').value;applyColor(value);try{localStorage.setItem('luna-remote.color',value);}catch{}});
 function clearSession(){
-  trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
+  profileSetup.clear();trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
   [sessionOff,rowOff,markerOff,playlistOff,takeMetadataOff].forEach(list=>list.splice(0).forEach(off=>off()));
   armModeNode=null;armModeReady=false;gainServiceReady=false;takeMetadataStore=null;takeEditorId='';takeDraftDirty=false;$('bookmark-form').hidden=true;$('bookmark-name').value='';$('bookmark-notes').value='';$('new-track-form').hidden=true;$('new-track-name').value='';$('auto-gain-panel').hidden=true;$('open-auto-gain').setAttribute('aria-expanded','false');$('take-track').value='';$('take-version').value='';
   session=null;editingMarkerId=null;pendingCapture=null;lastRecording=null;lastTake=[];finalizingTake=false;$('jump-location').value='';busy=false;stopPending=false;stopRequested=true;pendingAction=undefined;inputs=[];++inputsGeneration;rows.clear();$('track-list').replaceChildren();$('marker-list').replaceChildren();$('marker-name').value='';$('punch-in').value='';$('punch-out').value='';
@@ -926,6 +928,7 @@ async function bindSession(){
     await next.ready();if(disposed||ticket!==generation)return;
     session=next;$('session-name').textContent=next.name.value||'LUNA session';say();
     trackFocus.bind(next,luna);
+    profileSetup.bind(next,luna);
     const t=next.transport;
     let recordingWasActive=t.recordEnabled.value===true;
     const refreshTakesAfterRecording=()=>{
@@ -967,5 +970,5 @@ async function connect(){
 }
 window.addEventListener('pagehide',()=>{disposed=true;++generation;clearSession();globalOff.splice(0).forEach(off=>off());void luna?.close();});
 window.addEventListener('pageshow',event=>{if(event.persisted&&disposed){disposed=false;void connect();}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&connected()){renderCounter();renderTransport();rows.forEach(drawMeter);}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&connected()){renderCounter();renderTransport();rows.forEach(drawMeter);profileSetup.refreshIfOpen();}});
 connect().catch(error=>say(error.message,true));
