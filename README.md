@@ -1,13 +1,13 @@
 # LUNA Remote Control
-**By R-McG · v1.0.0**
+**By R-McG · v1.0.1**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
-[Download v1.0.0](https://github.com/rmcgaughey-prog/luna-remote-control/releases/tag/v1.0.0) · [Illustrated user guide](docs/USER-GUIDE.md)
+[Download v1.0.1](https://github.com/rmcgaughey-prog/luna-remote-control/releases/tag/v1.0.1) · [Illustrated user guide](docs/USER-GUIDE.md)
 
 ## Install and get started
 
-1. Download the `LUNA-Remote-Control-1.0.0.lunaaddon` from the release page and open it in LUNA, or import this public GitHub repository in the LUNA Add Ons showcase.
+1. Download the `LUNA-Remote-Control-1.0.1.lunaaddon` from the release page and open it in LUNA, or import this public GitHub repository in the LUNA Add Ons showcase.
 2. Open a LUNA session. Choose **Add Ons → Open on Device**.
 3. Scan the QR code or open the link on your phone or tablet. Enter its four-digit pairing code in LUNA and choose **LUNA Remote Control**.
 

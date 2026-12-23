@@ -1,6 +1,6 @@
 # LUNA Remote Control — User Guide
 
-**R-McG · v1.0.0**
+**R-McG · v1.0.1**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -10,7 +10,7 @@ Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, 
 
 ![Open on Device and pairing workflow](images/pairing.svg)
 
-1. Download the `LUNA-Remote-Control-1.0.0.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
+1. Download the `LUNA-Remote-Control-1.0.1.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
 2. Open a session in LUNA and choose **Add Ons → Open on Device**.
 3. Scan the QR code with your device's camera or open the provided link in its browser.
 4. Enter the four-digit code shown on your device into LUNA's Pair Device prompt. Choose **LUNA Remote Control** on the paired device.
