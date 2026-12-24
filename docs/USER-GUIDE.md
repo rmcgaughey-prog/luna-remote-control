@@ -1,6 +1,6 @@
 # LUNA Remote Control — User Guide
 
-**R-McG · v1.8.0**
+**R-McG · v1.9.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -141,6 +141,16 @@ Expand **More clip edits** to access:
 - Heal Previous or Heal Next to join adjoining pieces that continue the same source audio.
 
 Whole-clip operations require a fully visible clip. Native Cut, Copy, clip gain and Slip require an isolated audio or compatible clip to avoid unintentionally editing hidden overlapping clips. Cross-track moves require compatible track types and stem formats. Edit actions follow LUNA's native undo behavior.
+
+## Advanced Edit and MIDI
+
+Choose **Edit** and select a clip. Set the snap grid and straight, triplet or dotted modifier. For custom nudges, select **Custom ticks** under Nudge step and set the number of display ticks.
+
+**Range edits** works on audio tracks. Choose tracks and enter the start and end, or use the selected clip or LUNA selection. Snap Range rounds both edges to the grid. Select in LUNA sends the range to the host. Duplicate, Clear, Consolidate and Add Fades require whole, unobscured clips on every affected track. Duplicate needs empty space immediately after the range. Clear and Consolidate require a second tap. The editor restores the prior selection after these edits.
+
+For an isolated audio clip, **Envelopes & warp** edits clip gain, track fader and pan breakpoints. Clip gain is in dB. Track controls use native values. The position fields are absolute bar, beat and optional ticks. Read Transients uses existing source analysis. Choose a transient to locate it or align it to a new position using a warp marker. Markers must stay inside the clip and in order.
+
+For an isolated MIDI clip, open **Piano Roll**. Tap a note to edit its pitch, start, end and velocity. Drag to draft a move, then tap Apply Changes. Tap empty space to draft a new note and tap Add Note. Use the semitone buttons to transpose. Mute and Delete act on the selected note. Timing changes preserve release information and leave unrelated controllers alone. Unmute a note before changing its pitch or timing.
 
 ## Comp Takes
 

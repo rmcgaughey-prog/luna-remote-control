@@ -1,5 +1,5 @@
 # LUNA Remote Control
-**By R-McG · v1.8.0**
+**By R-McG · v1.9.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -99,3 +99,13 @@ In **Takes**, select an audio track and expand **Comp Takes**. Tap **Use LUNA Se
 Name a new comp and tap **New Comp**. This creates and activates a dedicated empty playlist. Select a source take and tap **Promote to Comp** to copy the passage at the same position. A later promotion layers over the previous one. Use **Hear Comp** to check the result. The original playlists are preserved. A promotion needs continuous audio, and copied fades are omitted. For a take with fades, warps or overlaps, promote a single visible piece at a time. Check the transitions in LUNA.
 
 For multitrack comping, select **Additional tracks** before creating the comp. The tracks must have matching take versions. Audition and promote the same passage across those tracks. A grouped promotion uses one native transaction. For this preview, use plain audio pieces without fades or warps for grouped promotion.
+
+## Advanced Edit and MIDI (v1.9)
+
+Choose **Edit** and select a clip. Set the snap grid and straight, triplet or dotted modifier. For custom nudges, select **Custom ticks** under Nudge step and set the number of display ticks.
+
+**Range edits** works on audio tracks. Choose tracks and enter the start and end, or use the selected clip or LUNA selection. Snap Range rounds both edges to the grid. Select in LUNA sends the range to the host. Duplicate, Clear, Consolidate and Add Fades require whole, unobscured clips on every affected track. Duplicate needs empty space immediately after the range. Clear and Consolidate require a second tap. The editor restores the prior selection after these edits.
+
+For an isolated audio clip, **Envelopes & warp** edits clip gain, track fader and pan breakpoints. Clip gain is in dB. Track controls use native values. The position fields are absolute bar, beat and optional ticks. Read Transients uses existing source analysis. Choose a transient to locate it or align it to a new position using a warp marker. Markers must stay inside the clip and in order.
+
+For an isolated MIDI clip, open **Piano Roll**. Tap a note to edit its pitch, start, end and velocity. Drag to draft a move, then tap Apply Changes. Tap empty space to draft a new note and tap Add Note. Use the semitone buttons to transpose. Mute and Delete act on the selected note. Timing changes preserve release information and leave unrelated controllers alone. Unmute a note before changing its pitch or timing.

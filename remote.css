@@ -366,3 +366,19 @@ body.performance-mode .transport .symbol{font-size:17px;line-height:18px}
 .comp-take{background:#335569}
 .comp-copy{background:#23664d}
 #comp-tracks label{padding:8px 0;min-height:44px}
+
+.timeline-tools label{display:flex;gap:6px;align-items:center;min-width:0;flex:1}
+.timeline-tools label select,.timeline-tools label input{min-width:0;max-width:100%;width:0;flex:1;min-height:40px;font-size:16px}
+#timeline-custom-step{background:var(--field);border:1px solid var(--line);padding:6px;border-radius:4px}
+.advanced-edit .remote-form,.advanced-edit .form-grid label{min-width:0}
+.advanced-edit .form-actions{flex-wrap:wrap}
+.advanced-edit .form-actions button{flex:1 1 72px;padding:6px}
+.advanced-edit select{min-height:44px;font-size:16px;max-width:100%}
+#advanced-status.error{color:#ff8178}
+#advanced-roll{position:relative;margin:0 0 0 36px;height:336px;touch-action:none;user-select:none;background-color:#141719;background-image:linear-gradient(to bottom,#3c4449 1px,transparent 1px);background-size:100% 28px;border:1px solid var(--line)}
+.roll-key{position:absolute;left:-36px;line-height:28px;font-size:12px;color:var(--luna-list-color-text-detail)}
+#advanced-roll .roll-note{position:absolute;height:calc(100% / 12);min-height:0;min-width:5px;overflow:hidden;white-space:nowrap;padding:2px;line-height:1;font-size:12px;background:#335b75;border-color:#6ab3d6}
+#advanced-roll .roll-note[aria-pressed=true]{background:#966719;border-color:#ffbc28}
+#advanced-roll .roll-note.muted{opacity:.5}
+
+.roll-gridline{position:absolute;top:0;bottom:0;width:1px;background:#3c4449;pointer-events:none}

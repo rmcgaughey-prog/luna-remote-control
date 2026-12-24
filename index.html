@@ -3,7 +3,7 @@
 <title>LUNA Remote Control — R-McG</title><link rel="stylesheet" href="luna-tokens.css"><link rel="stylesheet" href="remote.css"></head>
 <body>
 <header class="top">
- <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.8.0</span><button id="performance-toggle" type="button" aria-controls="performance-screen" aria-pressed="false">Performance</button><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
+ <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.9.0</span><button id="performance-toggle" type="button" aria-controls="performance-screen" aria-pressed="false">Performance</button><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
  <div class="connection"><span id="connection-dot"></span><span id="session-name">Connecting to LUNA…</span><span id="state">OFFLINE</span></div>
  <div class="counter" id="counter-locate" role="button" tabindex="0" aria-label="Enter a bar, beat and optional tick to locate" aria-expanded="false" aria-controls="counter-location-form" title="Tap to enter a location">
   <div class="digits"><div id="bar" class="number" role="img" aria-label="Bar unavailable"></div><span>BAR</span></div>
@@ -73,7 +73,7 @@
    </div>
    <div class="performance-form-grid" data-performance-map="meter" hidden>
     <label>Beats per bar <input type="number" id="performance-numerator" inputmode="numeric" min="1" max="32" value="4"></label>
-    <label>Beat unit <select id="performance-denominator"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option></select></label>
+    <label>Beat unit <select id="performance-denominator"><option>1</option><option selected>2</option><option>4</option><option>8</option><option>16</option><option>32</option></select></label>
    </div>
    <div data-performance-map="key" hidden><label>Key <select id="performance-key"></select></label></div>
    <button type="submit">Apply Map Change</button>
@@ -435,7 +435,8 @@
  </section>
  <section id="timeline-panel" class="panel" aria-label="Edit timeline" hidden>
   <div class="timeline-tools"><button id="timeline-back" aria-label="Previous time page">◀</button><select id="timeline-zoom" aria-label="Time zoom"><option value="beat">1 beat</option><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8" selected>8 bars</option><option value="16">16 bars</option><option value="32">32 bars</option><option value="64">64 bars</option></select><button id="timeline-forward" aria-label="Next time page">▶</button><button id="timeline-follow" aria-pressed="true">Follow</button><button id="timeline-playhead-button">Playhead</button></div>
-  <div class="timeline-tools"><input id="timeline-search" type="search" placeholder="Find a track" aria-label="Find timeline tracks"><select id="timeline-mode" aria-label="Touch mode"><option value="move" selected>Edit clips</option><option value="navigate">Navigate</option></select><select id="timeline-snap" aria-label="Edit snap"><option value="off">Free</option><option value="bar">Bar</option><option value="beat" selected>Beat</option><option value="1_8">1/8</option><option value="1_16">1/16</option><option value="1_32">1/32</option><option value="1_64">1/64</option></select></div>
+  <div class="timeline-tools"><input id="timeline-search" type="search" placeholder="Find a track" aria-label="Find timeline tracks"><select id="timeline-mode" aria-label="Touch mode"><option value="move" selected>Edit clips</option><option value="navigate">Navigate</option></select><select id="timeline-snap" aria-label="Edit snap"><option value="off">Free</option><option value="bar">Bar</option><option value="beat" selected>Beat</option><option value="1_2">1/2</option><option value="1_4">1/4</option><option value="1_8">1/8</option><option value="1_16">1/16</option><option value="1_32">1/32</option><option value="1_64">1/64</option></select></div>
+  <div class="timeline-tools"><label>Grid <select id="timeline-modifier"><option value="normal">Straight</option><option value="triplet">Triplet</option><option value="dotted">Dotted</option></select></label><label>Nudge ticks <input id="timeline-custom-step" type="number" min="1" max="9600" value="1" aria-label="Display ticks per nudge"></label></div>
   <div class="mix-bank"><button id="timeline-prev" aria-label="Previous track bank">◀</button><span id="timeline-bank-label" aria-live="polite">—</span><button id="timeline-next" aria-label="Next track bank">▶</button></div>
   <div id="timeline-section" class="timeline-section" aria-label="Current and next marker">—</div>
   <p id="timeline-touch-hint" class="hint timeline-touch-hint">Tap a clip to show drag handles.</p>
@@ -456,6 +457,52 @@
    <div id="timeline-fade-readout" class="hint">Fade in — · Fade out —</div>
    <div class="timeline-actions"><button id="timeline-fade-in">Fade In</button><button id="timeline-fade-out">Fade Out</button><button id="timeline-clear-in">Clear In</button><button id="timeline-clear-out">Clear Out</button></div>
    <p id="timeline-edit-hint" class="hint">Set the cursor inside the clip and tap Fade In or Fade Out. Drag the white edge handles to trim or the amber handles to fade.</p>
+   <details id="advanced-range" class="timeline-extra advanced-edit">
+    <summary>Range edits</summary>
+    <div class="remote-form">
+     <label>Audio tracks<select id="advanced-tracks" multiple size="4"></select></label>
+     <div class="form-grid"><label>Start<input id="advanced-start" placeholder="1 1"></label><label>End<input id="advanced-end" placeholder="5 1"></label></div>
+     <div class="form-actions"><button id="advanced-use">Use LUNA Selection</button><button id="advanced-piece">Use Clip</button></div>
+     <div class="form-actions"><button id="advanced-snap">Snap Range</button><button id="advanced-select">Select in LUNA</button></div>
+     <p class="hint">Choose whole, visible audio clips. Duplicate places the copy after the range. Clear and Consolidate require confirmation.</p>
+     <div class="form-actions"><button id="advanced-duplicate">Duplicate</button><button id="advanced-clear">Clear</button><button id="advanced-consolidate">Consolidate</button></div>
+     <div class="form-grid"><label>Fade length (ms)<input id="advanced-fade" type="number" min="1" max="1000" value="10"></label><button id="advanced-fades">Add Fades</button></div>
+    </div>
+   </details>
+   <details id="advanced-audio" class="timeline-extra advanced-edit" hidden>
+    <summary>Envelopes &amp; warp</summary>
+    <div class="remote-form">
+     <label>Automation lane<select id="advanced-lane"><option value="clip">Clip gain (dB)</option><option value="gain">Track fader</option><option value="pan">Track pan</option></select></label>
+     <label>Breakpoints<select id="advanced-points"></select></label>
+     <div class="form-grid"><label>Position<input id="advanced-point-time" placeholder="4 1"></label><label>Value<input id="advanced-value" type="number" step="any"></label></div>
+     <div class="form-actions"><button id="advanced-set">Set Point</button><button id="advanced-move">Move Point</button><button id="advanced-remove">Delete Point</button></div>
+     <p class="hint">Track automation uses LUNA’s native values. Positions are absolute. Clip gain is stored relative to the clip.</p>
+    </div>
+    <div class="remote-form">
+     <label>Warp marker<select id="advanced-warps"></select></label>
+     <label>Source transient<select id="advanced-transients"></select></label>
+     <div class="form-actions"><button id="advanced-scan">Read Transients</button><button id="advanced-jump">Go to Transient</button></div>
+     <div class="form-grid"><label>From<input id="advanced-from" placeholder="2 1"></label><label>Align to<input id="advanced-to" placeholder="2 2"></label></div>
+     <div class="form-actions"><button id="advanced-align">Set / Move Warp</button><button id="advanced-delete-warp">Delete Warp</button></div>
+     <p class="hint">Move an interior point to stretch the audio either side. Use existing source analysis or enter a position. Keep markers in order.</p>
+    </div>
+   </details>
+   <details id="advanced-midi" class="timeline-extra advanced-edit" hidden>
+    <summary>Piano Roll</summary>
+    <div class="remote-form">
+     <div class="form-grid"><label>Lowest note<input id="advanced-base" type="number" min="0" max="116" value="48"></label><label>Visible beats<select id="advanced-zoom"><option>1</option><option selected>2</option><option>4</option><option>8</option><option>16</option></select></label></div>
+     <div class="form-actions"><button id="advanced-prev">◀ Earlier</button><button id="advanced-next">Later ▶</button></div>
+     <div id="advanced-position" class="hint"></div>
+     <div id="advanced-roll" aria-label="Piano roll"></div>
+     <label>Note<select id="advanced-notes"></select></label>
+     <div class="form-grid"><label>Pitch (0–127)<input id="advanced-pitch" type="number" min="0" max="127"></label><label>Velocity<input id="advanced-velocity" type="number" min="1" max="127"></label></div>
+     <div class="form-grid"><label>Start<input id="advanced-on" placeholder="1 1"></label><label>End<input id="advanced-off" placeholder="1 2"></label></div>
+     <div class="form-actions"><button id="advanced-add">Add Note</button><button id="advanced-apply">Apply Changes</button></div>
+     <div class="form-actions"><button id="advanced-down">−1 semitone</button><button id="advanced-up">+1 semitone</button><button id="advanced-mute">Mute</button><button id="advanced-delete">Delete</button></div>
+     <p class="hint">Tap a note to edit it. Drag to preview a new pitch and start, then apply. Tap an empty cell to set a draft position. Existing notes stay in place until you apply changes.</p>
+    </div>
+   </details>
+   <p id="advanced-status" class="hint" role="status"></p>
    <details class="timeline-extra quantize-panel" id="quantize-panel">
     <summary>Quantize MIDI</summary>
     <div class="quantize-grid"><label>Target <select id="quantize-target"><option value="clip">Selected Edit clip</option><option value="luna">LUNA notes or range</option></select></label><label>Mode <select id="quantize-mode"><option>Straight</option><option>Swing</option><option>Groove</option></select></label></div>
@@ -487,7 +534,7 @@
     <label class="timeline-destination">Destination track <select id="timeline-destination" aria-label="Destination track"></select></label>
     <div class="timeline-actions"><button id="timeline-move-track">Move to Track</button><button id="timeline-copy-track">Copy to Track</button></div>
     <p id="timeline-clipboard-status" class="hint">Copy or cut an isolated clip, choose a destination and set the cursor before pasting.</p>
-    <div class="timeline-edit-grid"><label>Nudge step <select id="timeline-nudge-step"><option value="1_16">1/16 note</option><option value="1_64">1/64 note</option><option value="tick">1 tick</option><option value="beat">Beat</option><option value="bar">Bar</option></select></label><label>Slip step (ms) <input id="timeline-slip-ms" type="number" min="0.1" step="0.1" value="10" inputmode="decimal"></label></div>
+    <div class="timeline-edit-grid"><label>Nudge step <select id="timeline-nudge-step"><option value="1_16">1/16 note</option><option value="1_64">1/64 note</option><option value="tick">Custom ticks</option><option value="beat">Beat</option><option value="bar">Bar</option></select></label><label>Slip step (ms) <input id="timeline-slip-ms" type="number" min="0.1" step="0.1" value="10" inputmode="decimal"></label></div>
     <div class="timeline-actions"><button id="timeline-nudge-left">Nudge ◀</button><button id="timeline-nudge-right">Nudge ▶</button><button id="timeline-slip-left">Slip ◀</button><button id="timeline-slip-right">Slip ▶</button></div>
     <div class="timeline-actions"><button id="timeline-heal-prev">Heal Previous</button><button id="timeline-heal-next">Heal Next</button></div>
     <p class="hint">Slip moves audio inside the clip. Heal joins adjacent pieces that continue the same source.</p>
@@ -519,4 +566,4 @@
   <div id="marker-list"></div>
  </section>
 </main>
-<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="studio.js"></script><script src="channel-tools.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="performance-logic.js"></script><script src="performance-ui.js"></script><script src="comp.js"></script><script src="comp-ui.js"></script><script src="main.js"></script></body></html>
+<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="studio.js"></script><script src="channel-tools.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="advanced-edit.js"></script><script src="advanced-ui.js"></script><script src="timeline.js"></script><script src="performance-logic.js"></script><script src="performance-ui.js"></script><script src="comp.js"></script><script src="comp-ui.js"></script><script src="main.js"></script></body></html>

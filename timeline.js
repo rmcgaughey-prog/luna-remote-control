@@ -25,6 +25,7 @@ class RemoteTimeline {
     this.clipboard=null;
     this.destinationId='';
     this.quantize=new RemoteQuantize(this);
+    this.advanced=new RemoteAdvanced(this);
     this.$('timeline-prev').addEventListener('click',()=>this.changeBank(-1));
     this.$('timeline-next').addEventListener('click',()=>this.changeBank(1));
     this.$('timeline-search').addEventListener('input',()=>{this.bank=0;this.refreshLanes();});
@@ -42,6 +43,7 @@ class RemoteTimeline {
       this.schedule();
     });
     this.$('timeline-snap').addEventListener('change',()=>this.renderControls());
+    this.$('timeline-modifier').addEventListener('change',()=>this.schedule());
     this.$('timeline-mode').addEventListener('change',()=>{this.cancelGesture();this.schedule();});
     this.$('timeline-cursor-form').addEventListener('submit',event=>{
       event.preventDefault();
@@ -169,6 +171,7 @@ class RemoteTimeline {
   }
 
   deactivate(reset=false) {
+    this.advanced.clear();
     this.quantize.clear();
     ++this.ticket;
     this.scope?.dispose();this.treeScope?.dispose();this.takeScope?.dispose();this.markerScope?.dispose();
@@ -527,7 +530,7 @@ class RemoteTimeline {
     if(mode==='off')return Math.round(Math.max(0,tick));
     const map=this.map();
     const bar=map.barBeat(Math.max(0,Math.round(tick))).bar;
-    const lines=map.gridTicks(map.tickAtBar(Math.max(1,bar-1)),map.tickAtBar(bar+2),mode);
+    const lines=map.gridTicks(map.tickAtBar(Math.max(1,bar-1)),map.tickAtBar(bar+2),mode,this.$('timeline-modifier').value);
     return lines.reduce((best,line)=>Math.abs(line-tick)<Math.abs(best-tick)?line:best,lines[0]??tick);
   }
 
@@ -1029,10 +1032,12 @@ class RemoteTimeline {
     const item=this.selected();
     if(!this.editablePiece(item))throw Error('Select an editable clip.');
     const mode=this.$('timeline-nudge-step').value,start=item.seg.start.value;
-    let step=Luna.TICKS_PER_DISPLAY_TICK;
+    const custom=Number(this.$('timeline-custom-step').value);
+    if(mode==='tick'&&(!Number.isInteger(custom)||custom<1||custom>9600))throw Error('Choose 1–9600 display ticks.');
+    let step=custom*Luna.TICKS_PER_DISPLAY_TICK;
     if(mode!=='tick'){
       const map=this.map(),bar=map.barBeat(start).bar;
-      const points=map.gridTicks(map.tickAtBar(Math.max(1,bar-1)),map.tickAtBar(bar+2),mode);
+      const points=map.gridTicks(map.tickAtBar(Math.max(1,bar-1)),map.tickAtBar(bar+2),mode,this.$('timeline-modifier').value);
       const index=Math.max(0,points.findIndex(p=>p>start)-1);
       step=points[index+1]-points[index];
     }
@@ -1246,5 +1251,6 @@ class RemoteTimeline {
     this.$('timeline-redo').disabled=!idle||this.session.canRedo.value!==true;
     this.renderAdvancedControls(item,idle);
     this.quantize.render();
+    this.advanced.render(item,idle);
   }
 }
