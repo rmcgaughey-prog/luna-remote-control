@@ -37,6 +37,16 @@ const mixer=new RemoteMixer(consoleOptions);
 const clipTrace=new RemoteClipTrace({...consoleOptions,changed:()=>renderTransport(),showChannel:channel=>mixer.revealChannel(channel)});
 const cues=new RemoteCues(consoleOptions);
 const timelineView=new RemoteTimeline(consoleOptions);
+const performanceView=new RemotePerformance({...consoleOptions,
+  punchRange:s=>{
+    const from=$('punch-in').value,to=$('punch-out').value;
+    if(from&&to)try{return RemoteLogic.markerRange(s,from,to);}catch{}
+  },
+  modeChanged:open=>{
+    if(open){closeCounterLocation();mixer.deactivate();cues.deactivate();timelineView.deactivate();}
+    renderTransport();
+  }
+});
 function say(message='', error=false) {
   $('message').textContent = message;
   $('message').classList.toggle('error',error);
@@ -164,16 +174,17 @@ function renderTransport() {
   }
   for(const r of rows.values())renderRow(r);
   renderInput();renderTakeControls();renderMarkerForm();renderPunchControls();renderTrackCreation();renderAutoGain();renderTakeManager();
-  if(online&&!counterExpanded&&!$('mixer-panel').hidden)mixer.activate(session,luna);
+  if(online&&!counterExpanded&&!performanceView.open&&!$('mixer-panel').hidden)mixer.activate(session,luna);
   mixer.refreshAvailability();
-  if(online&&!counterExpanded&&!$('cues-panel').hidden)cues.activate(session);
+  if(online&&!counterExpanded&&!performanceView.open&&!$('cues-panel').hidden)cues.activate(session);
   cues.refreshAvailability();
-  if(online&&!counterExpanded&&!$('timeline-panel').hidden)timelineView.activate(session,luna);
+  if(online&&!counterExpanded&&!performanceView.open&&!$('timeline-panel').hidden)timelineView.activate(session,luna);
   timelineView.renderControls();
   trackFocus.renderAvailability();
   profileSetup.renderAvailability();
   subdivision.renderAvailability();
   clipTrace.renderAvailability();
+  performanceView.schedule();
   for(const b of $('marker-list').querySelectorAll('.marker-row'))b.disabled=!idle;
   for(const b of $('marker-list').querySelectorAll('.marker-edit'))b.disabled=changing;
 }
@@ -792,6 +803,7 @@ function renderPunchControls(){
     try{range=RemoteLogic.markerRange(session,$('punch-in').value,$('punch-out').value);}
     catch(e){error=e.message;}
   }
+  performanceView.schedule();
   const summary=$('punch-summary');
   summary.textContent=range?`${readableTick(session,range.start)} → ${readableTick(session,range.end)}`:error||'Choose two markers.';
   summary.classList.toggle('invalid',!!error);
@@ -912,9 +924,9 @@ function tab(view){
     $(name+'-panel').hidden=name!==view;pressed($(name+'-tab'),name===view);
   }
   if(view==='tracks')rows.forEach(drawMeter);
-  if(view==='mixer'&&connected()&&!counterExpanded)mixer.activate(session,luna);
-  if(view==='cues'&&connected()&&!counterExpanded)cues.activate(session);
-  if(view==='timeline'&&connected()&&!counterExpanded)timelineView.activate(session,luna);
+  if(view==='mixer'&&connected()&&!counterExpanded&&!performanceView.open)mixer.activate(session,luna);
+  if(view==='cues'&&connected()&&!counterExpanded&&!performanceView.open)cues.activate(session);
+  if(view==='timeline'&&connected()&&!counterExpanded&&!performanceView.open)timelineView.activate(session,luna);
   if(view==='takes'){
     if(!$('take-track').value&&session?.context.lastSelectedTrack.value)$('take-track').value=session.context.lastSelectedTrack.value;
     renderTakeManager();
@@ -928,7 +940,7 @@ function applyColor(value){
 try{applyColor(localStorage.getItem('luna-remote.color'));}catch{applyColor('amber');}
 $('counter-color').addEventListener('change',()=>{const value=$('counter-color').value;applyColor(value);try{localStorage.setItem('luna-remote.color',value);}catch{}});
 function clearSession(){
-  profileSetup.clear();trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
+  performanceView.clear();profileSetup.clear();trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
   [sessionOff,rowOff,markerOff,playlistOff,takeMetadataOff].forEach(list=>list.splice(0).forEach(off=>off()));
   armModeNode=null;armModeReady=false;gainServiceReady=false;takeMetadataStore=null;takeEditorId='';takeDraftDirty=false;$('bookmark-form').hidden=true;$('bookmark-name').value='';$('bookmark-notes').value='';$('new-track-form').hidden=true;$('new-track-name').value='';$('auto-gain-panel').hidden=true;$('open-auto-gain').setAttribute('aria-expanded','false');$('take-track').value='';$('take-version').value='';
   session=null;editingMarkerId=null;pendingCapture=null;lastRecording=null;lastTake=[];finalizingTake=false;$('jump-location').value='';busy=false;stopPending=false;stopRequested=true;pendingAction=undefined;inputs=[];++inputsGeneration;rows.clear();$('track-list').replaceChildren();$('marker-list').replaceChildren();$('marker-name').value='';$('punch-in').value='';$('punch-out').value='';
@@ -946,6 +958,7 @@ async function bindSession(){
     session=next;$('session-name').textContent=next.name.value||'LUNA session';say();
     trackFocus.bind(next,luna);
     profileSetup.bind(next,luna);
+    performanceView.bind(next);
     void subdivision.bind(next,luna);
     void clipTrace.bind(next,luna);
     const t=next.transport;

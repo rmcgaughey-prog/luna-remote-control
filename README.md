@@ -1,5 +1,5 @@
 # LUNA Remote Control
-**By R-McG · v1.5.1**
+**By R-McG · v1.6.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -73,3 +73,11 @@ Open **Mixer → Clipping Events** and tap **Start Monitoring**. Clear held OL l
 Select a finding to see its meter stage, side, routing and troubleshooting tip when available. **Locate** moves the stopped playhead to the finding, and **Show Channel** reveals the associated channel in Remote Control’s Mixer. Use **Play Once** or **Loop Audition** with adjustable rolls. **Stop Audition** ends playback and restores the prior loop settings when they still belong to the audition. After making a fix, use either audition mode to verify it. ClipTrace clears the event and stops the audition after a complete clean pass, even when session-wide monitoring is paused. Play Once stops at the end of its range. Loop Audition keeps looping while the meter still reports clipping or a pass can’t be verified. Clear a held OL light in LUNA if the meter stays latched. **Ignore** keeps a finding out of the Open list, and **Ignored → Restore** brings it back.
 
 The desktop Add On monitors and keeps the log with the current session. Paired devices share that log. If the paired panel asks you to connect, open LUNA Remote Control in LUNA and tap **Connect / Retry**. Monitoring starts on demand and pauses when the session closes. The standalone ClipTrace keeps its own log.
+
+## Performance Views (v1.6)
+
+Tap **Performance** above the transport. Choose **Lyrics**, **Chords** or **Sections** to follow the playhead. The display uses LUNA’s timeline rulers and markers. Transcriptions still attached only to an audio source are excluded. Change text size on the current device and choose a countdown to the next section, bar or punch point. For punch countdowns, select In and Out markers in **Markers** first. The countdown uses the session tempo map and active playback speed. Tap an upcoming entry while stopped to locate it. **Exit Performance** returns to the regular controls.
+
+Expand **Edit rulers and tempo** while stopped. Use **New entry** and enter a bar, beat and optional ticks, or use the playhead. Choose an existing entry to change its text or confirm deletion. Map changes require a location. Time signatures start at the first beat of a bar. **Tap Tempo** fills the BPM field. Use **Apply Map Change** to write it. Playback speed is available where LUNA exposes tempo percent and is separate from the tempo map.
+
+For analysis, select a time range on one audio track in LUNA. **Detect Chords** and **Transcribe to Ruler** explicitly start a LUNA analysis job. Availability depends on the host and provider. Analysis may upload selected audio and replace ruler entries in the range. Progress and cancellation are shown when available.

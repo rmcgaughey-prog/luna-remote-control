@@ -3,7 +3,7 @@
 <title>LUNA Remote Control — R-McG</title><link rel="stylesheet" href="luna-tokens.css"><link rel="stylesheet" href="remote.css"></head>
 <body>
 <header class="top">
- <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.5.1</span><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
+ <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.6.0</span><button id="performance-toggle" type="button" aria-controls="performance-screen" aria-pressed="false">Performance</button><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
  <div class="connection"><span id="connection-dot"></span><span id="session-name">Connecting to LUNA…</span><span id="state">OFFLINE</span></div>
  <div class="counter" id="counter-locate" role="button" tabindex="0" aria-label="Enter a bar, beat and optional tick to locate" aria-expanded="false" aria-controls="counter-location-form" title="Tap to enter a location">
   <div class="digits"><div id="bar" class="number" role="img" aria-label="Bar unavailable"></div><span>BAR</span></div>
@@ -25,6 +25,80 @@
  </div>
  <div class="armed"><span id="armed-summary">No tracks loaded</span><span id="message" role="status"></span><span id="record-problem" hidden></span></div>
 </header>
+<section id="performance-screen" aria-label="Performance Views" hidden>
+ <nav class="performance-modes" aria-label="Performance display">
+  <button type="button" data-performance-mode="lyrics" aria-pressed="false">Lyrics</button>
+  <button type="button" data-performance-mode="chords" aria-pressed="false">Chords</button>
+  <button type="button" data-performance-mode="sections" aria-pressed="true">Sections</button>
+ </nav>
+ <div class="performance-toolbar">
+  <span id="performance-position"></span>
+  <label>Text size <select id="performance-size"><option value="normal">Normal</option><option value="large">Large</option><option value="xl">Extra large</option></select></label>
+  <label>Count down to <select id="performance-countdown"><option value="sections">Next section</option><option value="punch">Next punch point</option><option value="bars">Next bar</option></select></label>
+ </div>
+ <div class="performance-countdown" id="performance-countdown-card">
+  <span id="performance-target"></span><strong id="performance-time"></strong>
+ </div>
+ <div class="performance-stage">
+  <p id="performance-section"></p>
+  <p id="performance-current"></p>
+  <p id="performance-empty" class="hint" hidden></p>
+  <ol id="performance-upcoming" aria-label="Upcoming"></ol>
+ </div>
+ <details id="performance-edit" class="setup-details performance-edit">
+  <summary>Edit rulers and tempo</summary>
+  <form id="performance-ruler-form" class="remote-form">
+   <h2>Lyrics and chords</h2>
+   <div class="performance-form-grid">
+    <label>Ruler <select id="performance-ruler-kind"><option value="lyrics">Lyrics</option><option value="chords">Chords</option></select></label>
+    <label>Entry <select id="performance-ruler-entry"><option value="">New entry</option></select></label>
+   </div>
+   <div class="performance-form-grid">
+    <label>Bar, beat, ticks <input id="performance-ruler-location" required placeholder="4 1 000"></label>
+    <button id="performance-ruler-here" type="button">Use Playhead</button>
+   </div>
+   <label>Lyric or chord <textarea id="performance-ruler-text" rows="2" required maxlength="2000"></textarea></label>
+   <div class="form-actions"><button type="submit">Save Entry</button><button id="performance-ruler-delete" type="button">Delete Entry</button></div>
+  </form>
+  <form id="performance-map-form" class="remote-form">
+   <h2>Musical map</h2>
+   <div class="performance-form-grid">
+    <label>Change <select id="performance-map-kind"><option value="tempo">Tempo</option><option value="meter">Time signature</option><option value="key">Key signature</option></select></label>
+    <label>Bar, beat, ticks <input id="performance-map-location" required placeholder="4 1 000"></label>
+    <button id="performance-map-here" type="button">Use Playhead</button>
+   </div>
+   <div class="performance-form-grid" data-performance-map="tempo">
+    <label>BPM <input type="number" id="performance-bpm" inputmode="decimal" min="1" max="999" step="any"></label>
+    <button id="performance-tap" type="button">Tap Tempo</button>
+   </div>
+   <div class="performance-form-grid" data-performance-map="meter" hidden>
+    <label>Beats per bar <input type="number" id="performance-numerator" inputmode="numeric" min="1" max="32" value="4"></label>
+    <label>Beat unit <select id="performance-denominator"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option></select></label>
+   </div>
+   <div data-performance-map="key" hidden><label>Key <select id="performance-key"></select></label></div>
+   <button type="submit">Apply Map Change</button>
+  </form>
+  <form id="performance-speed-form" class="remote-form" hidden>
+   <h2>Playback speed</h2>
+   <div class="performance-form-grid">
+    <label>Tempo percent <input id="performance-speed" type="number" min="25" max="400" step="any" value="100" required></label>
+    <label class="inline-check"><input id="performance-speed-on" type="checkbox"> Enable</label>
+   </div>
+   <button type="submit">Apply Playback Speed</button>
+  </form>
+  <div class="remote-form">
+   <h2>Analyze selected audio</h2>
+   <p class="hint">Select a non-empty range on one audio track in LUNA. Analysis uses LUNA’s provider, which may upload audio. Results can update ruler entries in the selected range.</p>
+   <p id="performance-selection" class="hint"></p>
+   <div class="form-actions"><button id="performance-detect" type="button">Detect Chords</button><button id="performance-transcribe" type="button">Transcribe to Ruler</button></div>
+   <div id="performance-job" hidden>
+    <progress id="performance-progress" max="1" aria-label="Analysis progress"></progress>
+    <button id="performance-cancel" type="button">Cancel Analysis</button>
+   </div>
+   <p id="performance-job-status" class="hint" role="status"></p>
+  </div>
+ </details>
+</section>
 <main>
  <nav class="tabs" aria-label="Views"><button id="tracks-tab" aria-pressed="true">Tracks</button><button id="markers-tab" aria-pressed="false">Markers</button><button id="takes-tab" aria-pressed="false">Takes</button><button id="mixer-tab" aria-pressed="false">Mixer</button><button id="cues-tab" aria-pressed="false">Cues</button><button id="timeline-tab" aria-pressed="false">Edit</button></nav>
  <section class="panel setup-section" aria-label="Studio setup and User Prefs">
@@ -315,4 +389,4 @@
   <div id="marker-list"></div>
  </section>
 </main>
-<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="main.js"></script></body></html>
+<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="performance-logic.js"></script><script src="performance-ui.js"></script><script src="main.js"></script></body></html>
