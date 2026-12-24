@@ -167,7 +167,7 @@ function renderTransport() {
   mixer.refreshAvailability();
   if(online&&!counterExpanded&&!$('cues-panel').hidden)cues.activate(session);
   cues.refreshAvailability();
-  if(online&&!counterExpanded&&!$('timeline-panel').hidden)timelineView.activate(session);
+  if(online&&!counterExpanded&&!$('timeline-panel').hidden)timelineView.activate(session,luna);
   timelineView.renderControls();
   trackFocus.renderAvailability();
   profileSetup.renderAvailability();
@@ -909,7 +909,7 @@ function tab(view){
   if(view==='tracks')rows.forEach(drawMeter);
   if(view==='mixer'&&connected()&&!counterExpanded)mixer.activate(session,luna);
   if(view==='cues'&&connected()&&!counterExpanded)cues.activate(session);
-  if(view==='timeline'&&connected()&&!counterExpanded)timelineView.activate(session);
+  if(view==='timeline'&&connected()&&!counterExpanded)timelineView.activate(session,luna);
   if(view==='takes'){
     if(!$('take-track').value&&session?.context.lastSelectedTrack.value)$('take-track').value=session.context.lastSelectedTrack.value;
     renderTakeManager();

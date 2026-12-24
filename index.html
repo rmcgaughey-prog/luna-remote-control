@@ -3,7 +3,7 @@
 <title>LUNA Remote Control — R-McG</title><link rel="stylesheet" href="luna-tokens.css"><link rel="stylesheet" href="remote.css"></head>
 <body>
 <header class="top">
- <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.3.0</span><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
+ <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.4.0</span><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
  <div class="connection"><span id="connection-dot"></span><span id="session-name">Connecting to LUNA…</span><span id="state">OFFLINE</span></div>
  <div class="counter" id="counter-locate" role="button" tabindex="0" aria-label="Enter a bar, beat and optional tick to locate" aria-expanded="false" aria-controls="counter-location-form" title="Tap to enter a location">
   <div class="digits"><div id="bar" class="number" role="img" aria-label="Bar unavailable"></div><span>BAR</span></div>
@@ -235,6 +235,22 @@
    <div id="timeline-fade-readout" class="hint">Fade in — · Fade out —</div>
    <div class="timeline-actions"><button id="timeline-fade-in">Fade In</button><button id="timeline-fade-out">Fade Out</button><button id="timeline-clear-in">Clear In</button><button id="timeline-clear-out">Clear Out</button></div>
    <p id="timeline-edit-hint" class="hint">Set the cursor inside the clip and tap Fade In or Fade Out. Drag the white edge handles to trim or the amber handles to fade.</p>
+   <details class="timeline-extra quantize-panel" id="quantize-panel">
+    <summary>Quantize MIDI</summary>
+    <div class="quantize-grid"><label>Target <select id="quantize-target"><option value="clip">Selected Edit clip</option><option value="luna">LUNA notes or range</option></select></label><label>Mode <select id="quantize-mode"><option>Straight</option><option>Swing</option><option>Groove</option></select></label></div>
+    <p id="quantize-target-note" class="hint"></p>
+    <label id="quantize-groove-field" class="quantize-field" hidden>Saved groove <select id="quantize-groove"><option value="">Choose a saved groove</option></select></label>
+    <div class="quantize-grid"><label>Grid <select id="quantize-division"><option value="4">1/4</option><option value="8">1/8</option><option value="16" selected>1/16</option><option value="32">1/32</option><option value="64">1/64</option></select></label><label>Grid modifier <select id="quantize-modifier"><option value="straight">Straight</option><option value="triplet">Triplet</option><option value="dotted">Dotted</option></select></label><label>Timing % <input id="quantize-timing" type="number" min="0" max="100" value="100" inputmode="numeric"></label><label id="quantize-swing-field" hidden>Swing % <input id="quantize-swing" type="number" min="50" max="75" value="58" inputmode="numeric"></label></div>
+    <details class="quantize-advanced"><summary>Timing options</summary><div class="quantize-grid"><label>Anchor <select id="quantize-anchor"><option value="meter">Session grid</option><option value="clip">Clip start</option></select></label><label>Safe range % <input id="quantize-safe" type="number" min="0" max="100" value="0" inputmode="numeric"></label><label>Max move % <input id="quantize-max" type="number" min="0" max="100" value="100" inputmode="numeric"></label><label id="quantize-velocity-field" hidden>Groove velocity % <input id="quantize-velocity" type="number" min="0" max="100" value="0" inputmode="numeric"></label></div></details>
+    <div class="quantize-buttons"><button type="button" id="quantize-preview">Preview</button><button type="button" id="quantize-apply">Apply Quantize</button></div>
+    <p id="quantize-status" class="hint" role="status"></p><ul id="quantize-rows" class="quantize-rows"></ul>
+    <details class="quantize-advanced"><summary>Groove library</summary>
+     <form id="quantize-capture" class="quantize-buttons"><input id="quantize-name" required type="text" maxlength="120" autocomplete="off" placeholder="Groove name" aria-label="Groove name"><button type="submit" id="quantize-save">Capture Groove</button></form>
+     <label class="quantize-field">Import Quantize groove or library JSON <input type="file" id="quantize-import" accept=".json,application/json" multiple></label>
+     <div class="quantize-buttons"><button type="button" id="quantize-export">Export Selected Groove</button><button type="button" id="quantize-refresh">Refresh</button></div>
+     <p id="quantize-library-status" class="hint" role="status"></p>
+    </details>
+   </details>
    <details class="timeline-extra" id="timeline-fades-details">
     <summary>Crossfades &amp; curves</summary>
     <div class="timeline-edit-grid"><label>Shape <select id="timeline-fade-shape"><option value="log">Logarithmic</option><option value="linear">Linear</option><option value="equal_power">Equal power</option></select></label><label>Curvature <input id="timeline-fade-curve" type="number" min="-1" max="1" step="0.1" value="0" inputmode="decimal"></label></div>
@@ -282,4 +298,4 @@
   <div id="marker-list"></div>
  </section>
 </main>
-<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="timeline.js"></script><script src="main.js"></script></body></html>
+<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="main.js"></script></body></html>

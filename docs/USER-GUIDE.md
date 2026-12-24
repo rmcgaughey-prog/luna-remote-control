@@ -1,6 +1,6 @@
 # LUNA Remote Control — User Guide
 
-**R-McG · v1.3.0**
+**R-McG · v1.4.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -10,7 +10,7 @@ Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, 
 
 ![Open on Device and pairing workflow](images/pairing.svg)
 
-1. Download the `LUNA-Remote-Control-1.3.0.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
+1. Download the `LUNA-Remote-Control-1.4.0.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
 2. Open a session in LUNA and choose **Add Ons → Open on Device**.
 3. Scan the QR code with your device's camera or open the provided link in its browser.
 4. Enter the four-digit code shown on your device into LUNA's Pair Device prompt. Choose **LUNA Remote Control** on the paired device.
@@ -142,9 +142,17 @@ Expand **More clip edits** to access:
 
 Whole-clip operations require a fully visible clip. Native Cut, Copy, clip gain and Slip require an isolated audio or compatible clip to avoid unintentionally editing hidden overlapping clips. Cross-track moves require compatible track types and stem formats. Edit actions follow LUNA's native undo behavior.
 
+## Quantize MIDI
+
+![Quantize controls in Edit](../screenshot.png)
+
+With transport stopped, select a MIDI clip in **Edit** and open **Quantize MIDI**. Use **Selected Edit clip** for the visible piece, or **LUNA notes or range** for an existing MIDI selection in LUNA. Choose straight, swing or groove timing, then tap **Preview**. Adjust timing strength, anchor, safe range, maximum movement and groove velocity strength as needed. Tap **Apply Quantize** to verify the target and apply the edit in one LUNA Undo step.
+
+In **Groove library**, capture the previewed MIDI timing and accents within one time signature, import an existing Quantize groove or library JSON, or export a selected groove. Saved maps are available across paired devices through LUNA. Use standalone Quantize for audio onset detection and warping.
+
 ## Mix remotely
 
-![Mixer with R and I buttons](../screenshot.png)
+![Mixer with R and I buttons](images/mixer-record.png)
 
 While stopped, tap **R** on an audio or instrument channel to record-enable it and **I** on an audio channel to enable input monitoring. The controls reflect LUNA’s current track state.
 

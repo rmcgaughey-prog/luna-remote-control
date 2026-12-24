@@ -24,6 +24,7 @@ class RemoteTimeline {
     this.laneWatches=new Map();
     this.clipboard=null;
     this.destinationId='';
+    this.quantize=new RemoteQuantize(this);
     this.$('timeline-prev').addEventListener('click',()=>this.changeBank(-1));
     this.$('timeline-next').addEventListener('click',()=>this.changeBank(1));
     this.$('timeline-search').addEventListener('input',()=>{this.bank=0;this.refreshLanes();});
@@ -142,10 +143,11 @@ class RemoteTimeline {
     return (t?.playing.value?t.location.value?.tick:t?.playStart.value)??t?.location.value?.tick??0;
   }
 
-  activate(session) {
+  activate(session,luna) {
     if(!session||!this.options.connected()||this.session===session)return;
     this.deactivate();
     this.session=session;
+    this.quantize.bind(session,luna);
     this.bankSize=this.$('timeline-stage').clientWidth<480?3:6;
     if(this.sessionId!==session.uid){
       this.sessionId=session.uid;this.bank=0;this.selection=null;this.destinationId='';this.clipboard=null;
@@ -167,6 +169,7 @@ class RemoteTimeline {
   }
 
   deactivate(reset=false) {
+    this.quantize.clear();
     ++this.ticket;
     this.scope?.dispose();this.treeScope?.dispose();this.takeScope?.dispose();this.markerScope?.dispose();
     this.scope=this.treeScope=this.takeScope=this.markerScope=null;
@@ -774,10 +777,10 @@ class RemoteTimeline {
     if(!this.session||!this.options.idle()||this.editing)return;
     const session=this.session;
     this.editing=true;
-    this.options.action(async()=>{
+    this.options.action(async(s,valid)=>{
       try{
         if(this.session!==session)throw Error('The session changed.');
-        await fn();
+        await fn(valid);
         this.$('timeline-status').textContent=label+' complete';
       }catch(error){this.report(error);throw error;}
       finally{
@@ -1242,5 +1245,6 @@ class RemoteTimeline {
     this.$('timeline-undo').disabled=!idle||this.session.canUndo.value!==true;
     this.$('timeline-redo').disabled=!idle||this.session.canRedo.value!==true;
     this.renderAdvancedControls(item,idle);
+    this.quantize.render();
   }
 }

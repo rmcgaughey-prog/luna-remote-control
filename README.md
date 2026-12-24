@@ -1,5 +1,5 @@
 # LUNA Remote Control
-**By R-McG · v1.3.0**
+**By R-McG · v1.4.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -19,7 +19,7 @@ Requires **LUNA 3.1.4 or later** with Open on Device available. Tested on iPhone
 - Arm tracks, monitor inputs, adjust rolls, drop markers, manage takes, and create new tracks or empty playlists.
 - Focus Tracks, Mixer and Edit with Track View filters and shared Track Show/Hide presets. Apply visibility to LUNA explicitly or change only your remote device.
 - Recall, capture and edit shared User Prefs profiles from the Setup panel.
-- Edit the arrangement with waveforms, touch clip grips, clip gain, fades, crossfades, cut/copy/paste, trim, nudge, slip, healing and track transfers.
+- Edit the arrangement with waveforms, touch clip grips, clip gain, fades, crossfades, cut/copy/paste, trim, nudge, slip, healing and track transfers. Preview and apply straight, swing or groove quantize to MIDI.
 - Arm tracks and monitor inputs directly from Mixer with R and I. Mix channels, bypass inserts, recall track presets and adjust headphone cue mixes.
 - Set Subdivision Click source, subdivision and sound levels remotely from Setup.
 - Save named cue mixes, take ratings, notes and session bookmarks.
@@ -55,3 +55,13 @@ Shape modes require the stock Shape instrument and its factory sound library. On
 
 When using All Shape, native click play/record flags are reserved by the controller; choose LUNA Click or LUNA + Shape before changing these settings or recalling a User Prefs profile that includes them. The native count-in remains available. For a clean mixdown, choose Click Off. To include the full custom click, choose All Shape, turn Click On, and route Shape Click to Main Output; Select mixdown range uses the arrangement length.
 
+
+## MIDI Quantize (v1.4)
+
+While stopped, tap a MIDI clip in **Edit** and expand **Quantize MIDI**. Choose **Selected Edit clip** for the visible piece, or **LUNA notes or range** to use a MIDI note or timeline selection already made in LUNA. Choose Straight, Swing or Groove, then set grid and timing strength. **Timing options** includes the anchor, safe range, maximum move and groove velocity strength.
+
+Tap **Preview** to inspect proposed changes and skipped notes. **Apply Quantize** rechecks the target, applies the edits as one LUNA transaction and verifies the resulting MIDI. Notes that would cross a clip boundary or create a same-pitch overlap are protected. Note lengths, note-off bytes and controller positions are preserved. Confirm playback timing and Undo in LUNA when testing.
+
+Use **Groove library** to capture timing and velocity accents from a previewed MIDI selection within one time signature. Give it a name and use the grid as the capture resolution. Import a Quantize `.groove.json` or library JSON to bring existing groove maps into Remote Control. The library is stored in LUNA and available on paired devices. Select Groove mode to use or export a saved groove.
+
+For audio onset detection and warp edits, use standalone Quantize in LUNA.

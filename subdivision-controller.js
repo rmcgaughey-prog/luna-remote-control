@@ -131,7 +131,16 @@ const RemoteSubdivisionController = (() => {
             }catch(failure){error=failure.message??String(failure);}
             if(!closed&&!session.disposed){
               await publish();
-              if((store.records.value??[]).includes(record))await store.value(record,'reply').set({error,state:snapshot(owner.state())});
+              if((store.records.value??[]).includes(record)){
+                try { await store.value(record,'reply').set({error,state:snapshot(owner.state())}); }
+                catch(failure) {
+                  // The receiver can consume and remove its reply while the SDK is
+                  // still waiting for the write to echo back to the desktop.
+                  if(!['no_effect','uasrv.invalid_object','uasrv.invalid_property'].includes(failure.code))throw failure;
+                  await refresh(store);
+                  if((store.records.value??[]).includes(record))throw failure;
+                }
+              }
             }
           })().catch(report);
         }
