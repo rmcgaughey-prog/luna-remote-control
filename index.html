@@ -3,7 +3,7 @@
 <title>LUNA Remote Control — R-McG</title><link rel="stylesheet" href="luna-tokens.css"><link rel="stylesheet" href="remote.css"></head>
 <body>
 <header class="top">
- <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.7.0</span><button id="performance-toggle" type="button" aria-controls="performance-screen" aria-pressed="false">Performance</button><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
+ <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.8.0</span><button id="performance-toggle" type="button" aria-controls="performance-screen" aria-pressed="false">Performance</button><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
  <div class="connection"><span id="connection-dot"></span><span id="session-name">Connecting to LUNA…</span><span id="state">OFFLINE</span></div>
  <div class="counter" id="counter-locate" role="button" tabindex="0" aria-label="Enter a bar, beat and optional tick to locate" aria-expanded="false" aria-controls="counter-location-form" title="Tap to enter a location">
   <div class="digits"><div id="bar" class="number" role="img" aria-label="Bar unavailable"></div><span>BAR</span></div>
@@ -290,6 +290,29 @@
   <div class="take-manager">
    <label>Track <select id="take-track"></select></label>
    <label>Playlist / Take <select id="take-version"></select></label>
+  <details id="comp-panel" class="setup-details comp-panel">
+   <summary>Comp Takes</summary>
+   <div class="remote-form">
+    <div class="form-grid">
+     <label>Start · bar beat ticks<input id="comp-start" placeholder="1 1" autocomplete="off"></label>
+     <label>End · bar beat ticks<input id="comp-end" placeholder="5 1" autocomplete="off"></label>
+    </div>
+    <div class="form-actions"><button id="comp-selection">Use LUNA Selection</button><button id="comp-range">Set Range</button></div>
+    <p id="comp-span" class="hint"></p>
+    <div id="comp-lanes" aria-label="Aligned take playlists"></div>
+    <details id="comp-linked" class="setup-details">
+     <summary>Additional tracks</summary>
+     <p class="hint">Select tracks to promote the same take version together. Create their comp playlists together first.</p>
+     <div id="comp-tracks"></div>
+    </details>
+    <label>Comp destination<select id="comp-target"></select></label>
+    <div class="form-grid"><label>New comp name<input id="comp-name" value="Comp" maxlength="100"></label><button id="comp-create">New Comp</button></div>
+    <div class="form-actions"><button id="comp-audition">Audition Range</button><button id="comp-stop">Stop Audition</button></div>
+    <div class="form-actions"><button id="comp-promote">Promote to Comp</button><button id="comp-recall">Hear Comp</button></div>
+    <p class="hint">Promote adds a new layer at the same position. Original takes stay intact. For fades, warps and overlaps, choose one visible piece. Copied fades are omitted.</p>
+    <p id="comp-status" role="status" class="hint"></p>
+   </div>
+  </details>
    <div class="form-actions"><button id="take-recall">Recall Take</button><button id="take-audition">▶ Audition Take</button></div>
    <form id="take-rename-form" class="timeline-inline-form"><input id="take-rename-name" type="text" maxlength="120" placeholder="Playlist name" aria-label="Playlist name" required><button id="take-rename" type="submit">Rename Playlist</button></form>
    <form id="take-notes-form" class="remote-form">
@@ -496,4 +519,4 @@
   <div id="marker-list"></div>
  </section>
 </main>
-<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="studio.js"></script><script src="channel-tools.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="performance-logic.js"></script><script src="performance-ui.js"></script><script src="main.js"></script></body></html>
+<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="studio.js"></script><script src="channel-tools.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="performance-logic.js"></script><script src="performance-ui.js"></script><script src="comp.js"></script><script src="comp-ui.js"></script><script src="main.js"></script></body></html>

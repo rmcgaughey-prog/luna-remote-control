@@ -1,5 +1,5 @@
 # LUNA Remote Control
-**By R-McG · v1.7.0**
+**By R-McG · v1.8.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -91,3 +91,11 @@ Choose an automation mode or load fader breakpoints. Enter a bar, beat and optio
 Open **Session & Export** below the tabs while stopped. Choose a recent session, create a session from a template, add a tag, or create a track from a favorite single-track preset. Import audio from the device into Sources. To copy a MIDI file into the session package, enter its absolute path on the LUNA computer. Check Unused Media previews the count without deleting files.
 
 Choose Main or select multiple tracks and buses for separate WAV stems. Pick two markers, an existing LUNA selection, or a start and end in bars and beats. Enter an existing absolute folder on the host computer and a prefix. LUNA writes uniquely named WAV files there. The panel shows progress, supports cancellation and lists the output paths on completion. Use a local folder you can access from the host.
+
+## Comp Takes (v1.8)
+
+In **Takes**, select an audio track and expand **Comp Takes**. Tap **Use LUNA Selection** or enter the start and end in bars, beats and optional ticks and tap **Set Range**. The take rows show the audible pieces in that range, with ratings and notes. Tap a take, then **Audition Range**. Playback stops at the end of the passage and restores the previous playlist and loop settings. Use **Stop Audition** to finish early.
+
+Name a new comp and tap **New Comp**. This creates and activates a dedicated empty playlist. Select a source take and tap **Promote to Comp** to copy the passage at the same position. A later promotion layers over the previous one. Use **Hear Comp** to check the result. The original playlists are preserved. A promotion needs continuous audio, and copied fades are omitted. For a take with fades, warps or overlaps, promote a single visible piece at a time. Check the transitions in LUNA.
+
+For multitrack comping, select **Additional tracks** before creating the comp. The tracks must have matching take versions. Audition and promote the same passage across those tracks. A grouped promotion uses one native transaction. For this preview, use plain audio pieces without fades or warps for grouped promotion.

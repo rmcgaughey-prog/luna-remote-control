@@ -352,3 +352,17 @@ body.performance-mode .transport .symbol{font-size:17px;line-height:18px}
 .channel-param select{min-height:44px;max-width:100%;font-size:16px}
 .channel-param output{font-size:12px;max-width:95px}
 .studio-tools .hint.error,#channel-status.error{color:#ff8178}
+
+.comp-panel summary{padding:10px 4px;font-weight:700;cursor:pointer}
+.comp-panel .form-grid{align-items:flex-end}
+.comp-panel .form-grid label{min-width:0}
+.comp-panel .hint{overflow-wrap:anywhere}
+#comp-status.error{color:#ff8178}
+#comp-lanes,#comp-tracks{display:grid;gap:6px;max-height:42vh;overflow:auto}
+.comp-lane{display:grid;gap:6px;min-width:0;text-align:left;overflow-wrap:anywhere}
+.comp-lane small{font-weight:normal;color:var(--luna-list-color-text-detail);white-space:pre-wrap}
+.comp-strip{position:relative;display:block;min-width:0;height:27px;background:#111314;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.comp-strip span{position:absolute;top:0;bottom:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:25px;text-indent:5px;font-size:12px;border-right:1px solid #101619}
+.comp-take{background:#335569}
+.comp-copy{background:#23664d}
+#comp-tracks label{padding:8px 0;min-height:44px}

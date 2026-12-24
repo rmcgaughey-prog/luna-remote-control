@@ -1,6 +1,6 @@
 # LUNA Remote Control — User Guide
 
-**R-McG · v1.7.0**
+**R-McG · v1.8.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -141,6 +141,14 @@ Expand **More clip edits** to access:
 - Heal Previous or Heal Next to join adjoining pieces that continue the same source audio.
 
 Whole-clip operations require a fully visible clip. Native Cut, Copy, clip gain and Slip require an isolated audio or compatible clip to avoid unintentionally editing hidden overlapping clips. Cross-track moves require compatible track types and stem formats. Edit actions follow LUNA's native undo behavior.
+
+## Comp Takes
+
+In **Takes**, select an audio track and expand **Comp Takes**. Tap **Use LUNA Selection** or enter the start and end in bars, beats and optional ticks and tap **Set Range**. The take rows show the audible pieces in that range, with ratings and notes. Tap a take, then **Audition Range**. Playback stops at the end of the passage and restores the previous playlist and loop settings. Use **Stop Audition** to finish early.
+
+Name a new comp and tap **New Comp**. This creates and activates a dedicated empty playlist. Select a source take and tap **Promote to Comp** to copy the passage at the same position. A later promotion layers over the previous one. Use **Hear Comp** to check the result. The original playlists are preserved. A promotion needs continuous audio, and copied fades are omitted. For a take with fades, warps or overlaps, promote a single visible piece at a time. Check the transitions in LUNA.
+
+For multitrack comping, select **Additional tracks** before creating the comp. The tracks must have matching take versions. Audition and promote the same passage across those tracks. A grouped promotion uses one native transaction. For this preview, use plain audio pieces without fades or warps for grouped promotion.
 
 ## Mixer and Session & Export
 

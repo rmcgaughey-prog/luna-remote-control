@@ -34,6 +34,7 @@ const trackFocus=new RemoteTrackFocus({...consoleOptions,changed:()=>{
   timelineView.focusChanged();
 }});
 const studio=new RemoteStudio(consoleOptions);
+const compView=new RemoteCompView({...consoleOptions,changed:()=>renderTransport()});
 const mixer=new RemoteMixer(consoleOptions);
 const clipTrace=new RemoteClipTrace({...consoleOptions,changed:()=>renderTransport(),showChannel:channel=>mixer.revealChannel(channel)});
 const cues=new RemoteCues(consoleOptions);
@@ -106,7 +107,7 @@ function closeRollEditor(prefix){
 function renderTransport() {
   const online=connected(), t=session?.transport;
   const changing=busy || stopPending || finalizingTake || !online, idle=stopped() && !changing;
-  const gainRunning=autoGainRunning(),auditioning=!!clipTrace.state()?.audition;
+  const gainRunning=autoGainRunning(),auditioning=!!clipTrace.state()?.audition||compView.active();
   document.body.classList.toggle('connected',online);
   $('home').disabled=!idle;
   $('counter-locate').setAttribute('aria-disabled',String(!idle));
@@ -168,7 +169,7 @@ function renderTransport() {
     const start=t.playing.value?t.location.value?.tick:t.playStart.value,from=t.loopStart.value,to=t.loopStop.value;
     const validLoop=t.looping.value===true&&Number.isFinite(from)&&Number.isFinite(to)&&from<to;
     $('range-summary').textContent=validLoop?'Loop range':Number.isFinite(start)&&Number.isFinite(from)&&Number.isFinite(to)&&from<=start&&start<to?(t.looping.value?'Loop range':'Current range'):t.playing.value&&Number.isFinite(from)&&Number.isFinite(to)&&from<to?'Outside range':$('take-length').value+' min fallback';
-    $('record').title=recEnabled?'Punch out or cancel record':auditioning?'Stop the ClipTrace audition before recording':gainRunning?'Finish or stop Auto Gain before recording':RemoteLogic.problems(session)|| (canPunch?'Punch in while playback rolls':t.looping.value?'Loop record repeated takes':'Start recording');
+    $('record').title=recEnabled?'Punch out or cancel record':auditioning?'Stop the audition before recording':gainRunning?'Finish or stop Auto Gain before recording':RemoteLogic.problems(session)|| (canPunch?'Punch in while playback rolls':t.looping.value?'Loop record repeated takes':'Start recording');
   }else{
     $('armed-summary').textContent='No connection';$('record-problem').hidden=true;
     $('record-range').textContent='Range —';
@@ -187,6 +188,7 @@ function renderTransport() {
   clipTrace.renderAvailability();
   performanceView.schedule();
   studio.render();
+  compView.availability();
   for(const b of $('marker-list').querySelectorAll('.marker-row'))b.disabled=!idle;
   for(const b of $('marker-list').querySelectorAll('.marker-edit'))b.disabled=changing;
 }
@@ -213,6 +215,7 @@ async function stopNow(){
   stopRequested=true;stopPending=true;say('Stopping…');renderTransport();
   try{
     await RemoteLogic.stop(s);
+    await compView.audition?.stop();
     // A Record/Play request already sent may finish after Stop was pressed.
     // Recheck only after that request settles; do not start or retry a take.
     if(prior)await prior.catch(()=>{});
@@ -264,7 +267,7 @@ async function finalizeCapture(s,ticket,plan){
 function recordAction(label,fn){
   void action(async(s,mayStart)=>{
     try{
-      if(clipTrace.state()?.audition&&!s.transport.recordEnabled.value)throw Error('Stop the ClipTrace audition before recording.');
+      if((clipTrace.state()?.audition||compView.active())&&!s.transport.recordEnabled.value)throw Error('Stop the audition before recording.');
       await fn(s,mayStart,start=>beginCapture(s,start,mayStart));
     }
     catch(error){if(session===s&&!s.transport.recordEnabled.value&&!s.transport.punchedIn.value)pendingCapture=null;throw error;}
@@ -703,6 +706,7 @@ function renderTakeManager(){
     const preferred=tracks.some(t=>t.id===previous)?previous:session?.context.lastSelectedTrack.value;
     trackSelect.value=tracks.some(t=>t.id===preferred)?preferred:'';
   }
+  compView.trackChanged();
   const track=online?session.tracks.byId(trackSelect.value):undefined;
   const takes=track?RemoteLogic.playlistsFor(session,track):[];
   const active=track?.playlistUid.value;
@@ -942,7 +946,7 @@ function applyColor(value){
 try{applyColor(localStorage.getItem('luna-remote.color'));}catch{applyColor('amber');}
 $('counter-color').addEventListener('change',()=>{const value=$('counter-color').value;applyColor(value);try{localStorage.setItem('luna-remote.color',value);}catch{}});
 function clearSession(){
-  studio.clear();performanceView.clear();profileSetup.clear();trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
+  compView.clear();studio.clear();performanceView.clear();profileSetup.clear();trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
   [sessionOff,rowOff,markerOff,playlistOff,takeMetadataOff].forEach(list=>list.splice(0).forEach(off=>off()));
   armModeNode=null;armModeReady=false;gainServiceReady=false;takeMetadataStore=null;takeEditorId='';takeDraftDirty=false;$('bookmark-form').hidden=true;$('bookmark-name').value='';$('bookmark-notes').value='';$('new-track-form').hidden=true;$('new-track-name').value='';$('auto-gain-panel').hidden=true;$('open-auto-gain').setAttribute('aria-expanded','false');$('take-track').value='';$('take-version').value='';
   session=null;editingMarkerId=null;pendingCapture=null;lastRecording=null;lastTake=[];finalizingTake=false;$('jump-location').value='';busy=false;stopPending=false;stopRequested=true;pendingAction=undefined;inputs=[];++inputsGeneration;rows.clear();$('track-list').replaceChildren();$('marker-list').replaceChildren();$('marker-name').value='';$('punch-in').value='';$('punch-out').value='';
@@ -962,6 +966,7 @@ async function bindSession(){
     profileSetup.bind(next,luna);
     performanceView.bind(next);
     studio.bind(next,luna);
+    compView.bind(next);
     void subdivision.bind(next,luna);
     void clipTrace.bind(next,luna);
     const t=next.transport;
