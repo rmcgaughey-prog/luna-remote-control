@@ -1,5 +1,5 @@
 # LUNA Remote Control
-**By R-McG · v1.4.0**
+**By R-McG · v1.5.1**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -65,3 +65,11 @@ Tap **Preview** to inspect proposed changes and skipped notes. **Apply Quantize*
 Use **Groove library** to capture timing and velocity accents from a previewed MIDI selection within one time signature. Give it a name and use the grid as the capture resolution. Import a Quantize `.groove.json` or library JSON to bring existing groove maps into Remote Control. The library is stored in LUNA and available on paired devices. Select Groove mode to use or export a saved groove.
 
 For audio onset detection and warp edits, use standalone Quantize in LUNA.
+
+## ClipTrace (v1.5)
+
+Open **Mixer → Clipping Events** and tap **Start Monitoring**. Clear held OL lights in LUNA, then play the entire session to check for playback clipping. ClipTrace logs new clipping events from the meters LUNA exposes. Times are approximate. Playback monitoring is needed to catch clipping caused by gain, effects, or routing. This version does not scan audio files offline.
+
+Select a finding to see its meter stage, side, routing and troubleshooting tip when available. **Locate** moves the stopped playhead to the finding, and **Show Channel** reveals the associated channel in Remote Control’s Mixer. Use **Play Once** or **Loop Audition** with adjustable rolls. **Stop Audition** ends playback and restores the prior loop settings when they still belong to the audition. After making a fix, use either audition mode to verify it. ClipTrace clears the event and stops the audition after a complete clean pass, even when session-wide monitoring is paused. Play Once stops at the end of its range. Loop Audition keeps looping while the meter still reports clipping or a pass can’t be verified. Clear a held OL light in LUNA if the meter stays latched. **Ignore** keeps a finding out of the Open list, and **Ignored → Restore** brings it back.
+
+The desktop Add On monitors and keeps the log with the current session. Paired devices share that log. If the paired panel asks you to connect, open LUNA Remote Control in LUNA and tap **Connect / Retry**. Monitoring starts on demand and pauses when the session closes. The standalone ClipTrace keeps its own log.

@@ -126,8 +126,8 @@ class RemoteMixer extends RemoteMixControls {
     this.bindings=null;
     this.treeBindings=null;
     this.detailBindings=null;
-    this.$('mix-search').addEventListener('input',()=>{this.bank=0;this.queueRender();});
-    this.$('mix-filter').addEventListener('change',()=>{this.bank=0;this.queueRender();});
+    this.$('mix-search').addEventListener('input',()=>{this.bank=0;this.revealedChannel=null;this.queueRender();});
+    this.$('mix-filter').addEventListener('change',()=>{this.bank=0;this.revealedChannel=null;this.queueRender();});
     this.$('mix-prev').addEventListener('click',()=>{this.bank=Math.max(0,this.bank-1);this.queueRender(true);});
     this.$('mix-next').addEventListener('click',()=>{this.bank++;this.queueRender(true);});
     bindBankSwipe(this.$('mix-bank-label'),this.$('mix-strips'),direction=>{
@@ -169,6 +169,7 @@ class RemoteMixer extends RemoteMixControls {
 
   deactivate(reset=false) {
     this.closeDetail();
+    this.revealedChannel=null;
     for(const group of [this.scope,this.treeBindings,this.bindings])group?.dispose();
     this.scope=this.treeBindings=this.bindings=null;
     this.session=null;
@@ -195,7 +196,7 @@ class RemoteMixer extends RemoteMixControls {
 
   focusChanged() {
     if (!this.session) return;
-    this.bank=0;
+    this.bank=0;this.revealedChannel=null;
     if(this.detailChannel&&!this.options.trackAllowed(this.detailChannel))this.closeDetail();
     this.queueRender(true);
   }
@@ -208,6 +209,7 @@ class RemoteMixer extends RemoteMixControls {
       collapsed:mode==='all'&&!search&&!this.options.trackViewFocused()?this.collapsed:[],
       filter:row=>{
         const ch=row.channel;
+        if(ch.id===this.revealedChannel)return true;
         const system=ch instanceof Luna.Bus?!['aux','master'].includes(ch.busType.value): ['click','count_in'].includes(ch.trackType.value);
         if(search&&!String(ch.name.value??'').toLowerCase().includes(search))return false;
         if(mode==='system')return system;
@@ -219,6 +221,18 @@ class RemoteMixer extends RemoteMixControls {
         return true;
       }
     });
+  }
+
+  revealChannel(channel) {
+    if(!this.session)return;
+    this.$('mix-search').value='';
+    this.$('mix-filter').value='all';
+    this.collapsed.clear();
+    this.revealedChannel=channel.id;
+    const index=this.rows(this.session).findIndex(row=>row.channel.id===channel.id);
+    if(index<0)return;
+    this.bank=Math.floor(index/this.bankSize);
+    this.queueRender({channel:channel.id});
   }
 
   queueRender(scroll=false) {
@@ -238,7 +252,13 @@ class RemoteMixer extends RemoteMixControls {
       const failed=new Set(channels.filter((_,i)=>loads[i].status==='rejected'));
       this.$('mixer-panel').querySelector('.mix-console').classList.toggle('has-folder',bank.some(row=>row.isFolder));
       this.$('mix-strips').replaceChildren(...bank.map(row=>this.strip(row.channel,row,group,failed.has(row.channel))));
-      if(scroll){const strips=this.$('mix-strips');strips.scrollLeft=scroll==='end'?strips.scrollWidth:0;}
+      if(scroll){
+        const strips=this.$('mix-strips');
+        if(scroll.channel){
+          const strip=Array.from(strips.children).find(el=>el.dataset.channel===scroll.channel);
+          strip?.scrollIntoView({block:'nearest',inline:'nearest'});
+        }else strips.scrollLeft=scroll==='end'?strips.scrollWidth:0;
+      }
       this.$('mix-bank-label').textContent=rows.length?`${from+1}–${from+bank.length} of ${rows.length}`:'No matching channels';
       this.$('mix-prev').disabled=this.bank===0;
       this.$('mix-next').disabled=from+bank.length>=rows.length;

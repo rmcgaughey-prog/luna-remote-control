@@ -1,6 +1,6 @@
 # LUNA Remote Control — User Guide
 
-**R-McG · v1.4.0**
+**R-McG · v1.5.1**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -141,6 +141,14 @@ Expand **More clip edits** to access:
 - Heal Previous or Heal Next to join adjoining pieces that continue the same source audio.
 
 Whole-clip operations require a fully visible clip. Native Cut, Copy, clip gain and Slip require an isolated audio or compatible clip to avoid unintentionally editing hidden overlapping clips. Cross-track moves require compatible track types and stem formats. Edit actions follow LUNA's native undo behavior.
+
+## ClipTrace clipping events
+
+Open **Mixer → Clipping Events** and tap **Start Monitoring**. Clear held OL lights in LUNA, then play the entire session. ClipTrace logs new clipping events from the meters LUNA exposes, with approximate playback positions. Select an event to see its channel, meter and routing details when available.
+
+Tap **Locate** while stopped, or **Show Channel** to bring its channel into view in Remote Control. Adjust the rolls and choose **Play Once** or **Loop Audition**. A complete clean pass clears the event, stops the audition and restores the previous loop settings. Auditions can check the selected meter while session-wide monitoring is paused. If the meter still reports clipping or a pass cannot be verified, the event remains listed. Use **Stop Audition** to exit a loop manually.
+
+Use **Ignore** and **Ignored → Restore** to manage the shared session log. Recording, processing and metering stay in LUNA on the host computer.
 
 ## Quantize MIDI
 

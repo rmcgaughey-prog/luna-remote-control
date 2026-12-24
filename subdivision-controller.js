@@ -95,8 +95,8 @@ const RemoteSubdivisionController = (() => {
 
   // Per-request records avoid competing phones/tablets overwriting a shared command slot.
   // Requests are tied to an instance token and removed after acknowledgement.
-  async function serve(session, owner, report) {
-    const store=session.storage.context(context);await refresh(store);
+  async function serve(session, owner, report, namespace=context) {
+    const store=session.storage.context(namespace);await refresh(store);
     const instance=token();
     await store.add('host','status',null);
     const status=store.value('host','status');
@@ -126,7 +126,7 @@ const RemoteSubdivisionController = (() => {
           void (async()=>{
             let error=null;
             try {
-              if(Date.now()-request.time>60000)throw Error('Click request expired. Try again.');
+              if(Date.now()-request.time>60000)throw Error('Desktop request expired. Try again.');
               if(request.method!=='ping')await owner.invoke(request.method,Array.isArray(request.args)?request.args:[]);
             }catch(failure){error=failure.message??String(failure);}
             if(!closed&&!session.disposed){
@@ -159,15 +159,15 @@ const RemoteSubdivisionController = (() => {
     };
   }
 
-  async function connect(luna,session,changed) {
-    const store=session.storage.context(context);await refresh(store);
+  async function connect(luna,session,changed,namespace=context,feature='click') {
+    const store=session.storage.context(namespace);await refresh(store);
     let closed=false,connected=false,instance=null,current=null,queue=Promise.resolve(),pending=0;
     const host=store.value('host','status');
     async function request(method,args=[],timeout=60000) {
-      if(closed)throw Error('Remote click panel is closed.');
+      if(closed)throw Error(`Remote ${feature} panel is closed.`);
       await refresh(store);
       instance=host.value?.instance;
-      if(!instance)throw Error('Open LUNA Remote Control’s desktop window to run the click controller.');
+      if(!instance)throw Error(`Open LUNA Remote Control’s desktop window to run ${feature}.`);
       const record=`request-${token()}`;
       try {
         await store.add(record,'reply',null);
@@ -183,7 +183,7 @@ const RemoteSubdivisionController = (() => {
           }
           await delay(250);
         }
-        connected=false;changed();throw Error('Desktop click controller did not respond. Open LUNA Remote Control in LUNA and retry.');
+        connected=false;changed();throw Error(`Desktop ${feature} controller did not respond. Open LUNA Remote Control in LUNA and retry.`);
       }finally{if(!session.disposed)await store.remove(record).catch(()=>{});}
     }
     function send(method,args=[],timeout=60000){

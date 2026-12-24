@@ -3,7 +3,7 @@
 <title>LUNA Remote Control — R-McG</title><link rel="stylesheet" href="luna-tokens.css"><link rel="stylesheet" href="remote.css"></head>
 <body>
 <header class="top">
- <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.4.0</span><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
+ <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.5.1</span><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
  <div class="connection"><span id="connection-dot"></span><span id="session-name">Connecting to LUNA…</span><span id="state">OFFLINE</span></div>
  <div class="counter" id="counter-locate" role="button" tabindex="0" aria-label="Enter a bar, beat and optional tick to locate" aria-expanded="false" aria-controls="counter-location-form" title="Tap to enter a location">
   <div class="digits"><div id="bar" class="number" role="img" aria-label="Bar unavailable"></div><span>BAR</span></div>
@@ -181,6 +181,23 @@
   </div>
  </section>
  <section id="mixer-panel" class="panel" aria-label="Mixer" hidden>
+  <details id="cliptrace-panel" class="setup-details cliptrace-panel">
+   <summary>Clipping Events <span id="cliptrace-summary"></span></summary>
+   <div class="cliptrace-body">
+    <p class="hint">Play the entire session with monitoring on to check playback clipping. Clear held OL lights in LUNA before playback. Times are approximate, and coverage depends on the meters LUNA exposes.</p>
+    <div class="cliptrace-actions"><button id="cliptrace-connect" type="button">Connect / Retry</button><button id="cliptrace-monitor" type="button">Start Monitoring</button><button id="cliptrace-stop" type="button">Stop Audition</button></div>
+    <p id="cliptrace-status" class="hint" role="status"></p>
+    <div class="cliptrace-filter"><select id="cliptrace-filter" aria-label="Finding status"><option value="open">Open</option><option value="ignored">Ignored</option></select><input type="search" id="cliptrace-search" placeholder="Find clipping events" aria-label="Search clipping events"></div>
+    <p id="cliptrace-empty" class="hint">No matching findings.</p>
+    <div id="cliptrace-list" aria-label="Clipping events"></div>
+    <div id="cliptrace-detail" hidden>
+     <strong id="cliptrace-finding"></strong>
+     <p id="cliptrace-tip" class="hint"></p>
+     <div class="cliptrace-filter"><label>Pre-roll <select id="cliptrace-pre"></select></label><label>Post-roll <select id="cliptrace-post"></select></label></div>
+     <div class="cliptrace-actions"><button id="cliptrace-locate" type="button">Locate</button><button id="cliptrace-show" type="button">Show Channel</button><button id="cliptrace-once" type="button">Play Once</button><button id="cliptrace-loop" type="button">Loop Audition</button><button id="cliptrace-ignore" type="button">Ignore</button></div>
+    </div>
+   </div>
+  </details>
   <div class="mix-toolbar"><input id="mix-search" type="search" placeholder="Find a channel" aria-label="Find a mixer channel">
    <select id="mix-filter" aria-label="Channel filter"><option value="all">All channels</option><option value="tracks">Tracks</option><option value="buses">Buses</option><option value="armed">Armed</option><option value="system">System</option></select></div>
   <div class="mix-bank"><button id="mix-undo" aria-label="Undo mixer edit">↶</button><button id="mix-redo" aria-label="Redo mixer edit">↷</button><button id="mix-prev" aria-label="Previous channel bank">◀</button><span id="mix-bank-label" aria-live="polite">—</span><button id="mix-next" aria-label="Next channel bank">▶</button></div>
@@ -298,4 +315,4 @@
   <div id="marker-list"></div>
  </section>
 </main>
-<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="main.js"></script></body></html>
+<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="main.js"></script></body></html>

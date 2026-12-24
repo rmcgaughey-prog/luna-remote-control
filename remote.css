@@ -267,3 +267,21 @@ body.counter-expanded.expanded-tiny .armed{max-height:18px}
 .quantize-advanced {border-top:1px solid var(--line);margin:6px 0;padding-top:4px}
 .quantize-advanced>summary {font-weight:700;cursor:pointer;padding:6px 0}
 .quantize-rows {margin:4px 0;padding-left:18px;font-size:12px;color:var(--luna-list-color-text-detail)}
+
+.cliptrace-panel{margin:0 0 10px;overflow-wrap:anywhere}
+.cliptrace-panel summary{min-height:44px;cursor:pointer;padding:11px 4px;font-weight:700}
+#cliptrace-summary{float:right;color:var(--luna-list-color-text-detail);font-size:12px;font-weight:normal}
+.cliptrace-body{display:grid;gap:7px;padding:0 8px 8px}
+.cliptrace-body .hint{margin:0}
+.cliptrace-actions,.cliptrace-filter{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.cliptrace-actions button{flex:1 1 auto}
+.cliptrace-filter label{display:flex;align-items:center;gap:5px;flex:1;justify-content:space-between}
+.cliptrace-filter select{font-size:16px;min-height:44px}
+#cliptrace-search{min-width:120px;min-height:44px}
+#cliptrace-list{max-height:215px;overflow:auto;overscroll-behavior-y:contain}
+#cliptrace-list:empty{display:none}
+#cliptrace-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;gap:3px 8px;text-align:left;margin-bottom:4px}
+#cliptrace-list button span{font-variant-numeric:tabular-nums}
+#cliptrace-list button small{grid-column:1/-1;color:var(--luna-list-color-text-detail);font-weight:normal}
+#cliptrace-detail{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:7px}
+#cliptrace-status.cliptrace-error{color:#ff8178}
