@@ -1,5 +1,5 @@
 # LUNA Remote Control
-**By R-McG · v1.2.0**
+**By R-McG · v1.3.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -20,7 +20,8 @@ Requires **LUNA 3.1.4 or later** with Open on Device available. Tested on iPhone
 - Focus Tracks, Mixer and Edit with Track View filters and shared Track Show/Hide presets. Apply visibility to LUNA explicitly or change only your remote device.
 - Recall, capture and edit shared User Prefs profiles from the Setup panel.
 - Edit the arrangement with waveforms, touch clip grips, clip gain, fades, crossfades, cut/copy/paste, trim, nudge, slip, healing and track transfers.
-- Mix channels, bypass inserts, recall track presets and adjust headphone cue mixes.
+- Arm tracks and monitor inputs directly from Mixer with R and I. Mix channels, bypass inserts, recall track presets and adjust headphone cue mixes.
+- Set Subdivision Click source, subdivision and sound levels remotely from Setup.
 - Save named cue mixes, take ratings, notes and session bookmarks.
 
 See the [illustrated user guide](https://github.com/rmcgaughey-prog/luna-remote-control/blob/main/docs/USER-GUIDE.md) for the complete workflow, controls, and troubleshooting.
@@ -40,4 +41,17 @@ While stopped, use Apply view in LUNA to show only the selected view's tracks an
 Open **Setup** below the view tabs and choose a saved User Prefs profile. Tap **Apply Profile** while stopped. Open **Saved Settings** to compare saved and actual LUNA values and see any settings that LUNA could not apply. Profiles are shared with the standalone User Prefs Add On through LUNA's persistent preference store. Use **Refresh** when a profile was changed on another device.
 
 Choose **Capture Current** to create a profile from available current settings, or **New Profile** to choose individual settings. Select **Keep current** to leave a value unchanged. Use **Edit Profile** to rename or change a saved profile. Delete requires a second confirmation. Application-wide settings are labelled LUNA-wide. Existing audio-track tempo modes are changed only when included explicitly, and mixed track modes are skipped when capturing. Timeline display settings may bring LUNA's Timeline forward, as in the standalone User Prefs Add On.
+
+
+## Mixer recording controls (v1.3)
+
+Use **R** to record-enable an audio or instrument track and **I** to enable input monitoring on an audio track. Red indicates record enable; green indicates input monitoring. These controls follow the same stopped-state requirements as the Tracks view. The managed Shape Click track is excluded from recording controls.
+
+## Subdivision Click (v1.3)
+
+Open **Setup → Subdivision Click** and connect to the desktop controller. The desktop window can remain closed while the controller runs. Choose **LUNA Click** for the native metronome, **LUNA + Shape** to add offbeats, or **All Shape** for custom beat and subdivision sounds. Choose 1/8 or 1/16, a palette, and individual sounds, levels and mutes. LUNA supplies Count In and the native click mute/K controls.
+
+Shape modes require the stock Shape instrument and its factory sound library. On explicitly selecting a Shape mode, the controller prepares a managed Shape Click instrument track and generated click pattern, or reuses the existing one. If standalone Subdivision Click is installed, Remote Control delegates to its desktop controller (version 0.6.5 or later required). If an older standalone installation cannot respond, update it or remove it before using the embedded controller. Only one controller should own Shape.
+
+When using All Shape, native click play/record flags are reserved by the controller; choose LUNA Click or LUNA + Shape before changing these settings or recalling a User Prefs profile that includes them. The native count-in remains available. For a clean mixdown, choose Click Off. To include the full custom click, choose All Shape, turn Click On, and route Shape Click to Main Output; Select mixdown range uses the arrangement length.
 

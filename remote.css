@@ -240,3 +240,20 @@ body.counter-expanded.expanded-tiny .armed{max-height:18px}
 .setup-field small { display: block; color: var(--luna-list-color-text-detail); font-size: 11px; font-weight: normal; }
 .setup-field select, .setup-field input { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; padding: 5px; }
 .setup-delete { width: 100%; color: #ff9c91; }
+
+/* Record controls on audio and instrument mixer channels. */
+.mix-record-controls { display: flex; gap: 3px; min-height: 44px; }
+.mix-record-controls button { flex: 1; min-width: 0; min-height: 44px; font-size: 14px; padding: 3px; }
+.mix-record-arm[aria-pressed=true] { background: #712f32; border-color: #ff5149; color: #fff; }
+.mix-input-monitor[aria-pressed=true] { background: #245438; border-color: #62da80; color: #fff; }
+.mix-input-monitor.monitoring[aria-pressed=false] { border-color: #62da80; color: #a2f6b2; }
+
+.subdivision-modes,.subdivision-rates { display:flex;gap:5px;margin:6px 0; }
+.subdivision-modes button,.subdivision-rates button { flex:1;min-width:0;min-height:44px;padding:5px;font-size:12px; }
+#subdivision-enable[aria-pressed=true] { background:#245438;border-color:#62da80; }
+.subdivision-voice { display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 42px 44px;gap:5px;align-items:center;border-top:1px solid var(--line);padding:6px 0; }
+.subdivision-voice label { display:flex;flex-direction:column;gap:3px;min-width:0;font-size:12px; }
+.subdivision-voice select { min-height:40px;width:100%;font-size:16px;padding:4px; }
+.subdivision-voice input { min-width:0;width:100%;accent-color:#bec7cd; }
+.subdivision-level { text-align:center;font-variant-numeric:tabular-nums; }
+.subdivision-voice button[aria-pressed=true] { background:#712f32;border-color:#ff5149; }

@@ -1,6 +1,6 @@
 # LUNA Remote Control — User Guide
 
-**R-McG · v1.2.0**
+**R-McG · v1.3.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -10,7 +10,7 @@ Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, 
 
 ![Open on Device and pairing workflow](images/pairing.svg)
 
-1. Download the `LUNA-Remote-Control-1.2.0.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
+1. Download the `LUNA-Remote-Control-1.3.0.lunaaddon` file from the latest GitHub release and open it in LUNA. You can also import the public repository URL in LUNA's Add Ons showcase.
 2. Open a session in LUNA and choose **Add Ons → Open on Device**.
 3. Scan the QR code with your device's camera or open the provided link in its browser.
 4. Enter the four-digit code shown on your device into LUNA's Pair Device prompt. Choose **LUNA Remote Control** on the paired device.
@@ -29,11 +29,17 @@ Expand **Customize tracks** to select individual channels, capture the current L
 
 ## Studio Setup and User Prefs
 
-![Setup panel showing saved profiles](../screenshot.png)
+![Setup panel showing saved profiles](images/studio-setup.png)
 
 Open **Setup** under the tabs. Choose a named User Prefs profile and tap **Apply Profile** while stopped. Existing profiles from the standalone User Prefs Add On are shared automatically through LUNA's native profile library. **Saved Settings** shows the saved values, the current LUNA values, and any settings that could not be applied. Tap **Refresh** if you edit a profile in another Add On or on another device.
 
 Tap **Capture Current** to start a profile with available settings from the current LUNA session, or **New Profile** to build a selective profile. Name the profile and choose settings in the grouped editor. **Keep current** leaves a setting untouched. **Edit Profile** lets you change or rename a saved profile. Delete requires confirmation. Session settings apply to the open session; LUNA-wide preferences affect the entire app. Timeline display recall may bring the native Timeline forward.
+
+## Subdivision Click
+
+Open **Setup → Subdivision Click**. With transport stopped, choose **LUNA Click**, **LUNA + Shape** for native beats with subdivisions, or **All Shape** for custom beats and subdivisions. The Shape modes use LUNA’s factory Shape library and prepare or reuse a managed Shape Click track. Choose **1/8** or **1/16**, then adjust the palette, sounds, levels and mutes. LUNA provides Count In and the native click switch. The desktop controller can run with its window closed.
+
+If standalone Subdivision Click is installed, Remote Control uses its desktop controller. Version 0.6.5 or later supports this connection. In **All Shape**, switch to **LUNA Click** or **LUNA + Shape** before changing native click playback or recording flags, including through a User Prefs profile. Turn **Click Off** for a clean mixdown. To include the full custom click, choose **All Shape**, enable the click, route Shape Click to Main Output and use **Select mixdown range**.
 
 ## Record yourself
 
@@ -137,6 +143,10 @@ Expand **More clip edits** to access:
 Whole-clip operations require a fully visible clip. Native Cut, Copy, clip gain and Slip require an isolated audio or compatible clip to avoid unintentionally editing hidden overlapping clips. Cross-track moves require compatible track types and stem formats. Edit actions follow LUNA's native undo behavior.
 
 ## Mix remotely
+
+![Mixer with R and I buttons](../screenshot.png)
+
+While stopped, tap **R** on an audio or instrument channel to record-enable it and **I** on an audio channel to enable input monitoring. The controls reflect LUNA’s current track state.
 
 ![Mixer channel strips and bank controls](images/mixer-controls.svg)
 

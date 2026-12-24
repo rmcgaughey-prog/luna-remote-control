@@ -192,6 +192,10 @@ class RemoteUserPrefs {
   recall() {
     const profile = this.selected();
     if (!profile || !this.store || !this.options.idle() || this.editor) return;
+    if (this.options.fullShapeClick() && ('clickPlay' in profile.values || 'clickRecord' in profile.values)) {
+      this.message('Choose LUNA Click or LUNA + Shape before recalling click playback or recording flags.', true);
+      return;
+    }
     const ticket = this.generation, store = this.store, client = this.luna;
     this.options.action(async (session, valid) => {
       const latest = (await store.read()) ?? [];
@@ -203,8 +207,10 @@ class RemoteUserPrefs {
         this.message('This profile changed on another device. Review the current library before applying.', true);
         throw Error('Profile changed; review before applying.');
       }
+      if (this.options.fullShapeClick() && ('clickPlay' in current.values || 'clickRecord' in current.values)) throw Error('Switch out of All Shape before recalling click playback flags.');
       this.message(`Applying ${profile.name}…`);
-      const result = await ProfileLogic.applyProfile(client, session, current, () => valid() && ticket === this.generation);
+      const touchesClick = 'clickPlay' in current.values || 'clickRecord' in current.values;
+      const result = await ProfileLogic.applyProfile(client, session, current, () => valid() && ticket === this.generation && (!touchesClick || !this.options.fullShapeClick()));
       if (ticket !== this.generation) return;
       const fields = ProfileLogic.profileFields.filter(field => ProfileLogic.fieldValue(field, current.values) !== undefined);
       const failures = fields.filter(field => result.issues.some(issue => ProfileLogic.fieldContains(field, issue.setting)));
@@ -226,6 +232,7 @@ class RemoteUserPrefs {
     this.capturing = false; this.renderAvailability();
     if (!this.options.idle()) return;
     const values = ProfileLogic.captureValues(this.luna, this.session);
+    if (this.options.fullShapeClick()) { delete values.clickPlay; delete values.clickRecord; }
     this.startEditor(null, values);
     const count = ProfileLogic.profileFields.filter(field => ProfileLogic.fieldValue(field, values) !== undefined).length;
     this.formMessage(`Captured ${count} available settings. Change any to Keep current before saving.`);

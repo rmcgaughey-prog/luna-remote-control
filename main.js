@@ -20,10 +20,13 @@ const controls = {
 const consoleOptions={
   connected:()=>connected(),canChange:()=>connected()&&!busy&&!stopPending&&!finalizingTake,
   idle:()=>stopped()&&!busy&&!stopPending&&!finalizingTake,
+  transportStopped:()=>stopped(),
   action:(fn,label)=>void action(fn,label),report:say,
   trackAllowed:(channel,keepArmed=false)=>trackFocus.allows(channel,keepArmed),
-  trackViewFocused:()=>!!trackFocus.state&&trackFocus.state.mode!=='all'
+  trackViewFocused:()=>!!trackFocus.state&&trackFocus.state.mode!=='all',
+  fullShapeClick:()=>subdivision.fullShape()
 };
+const subdivision=new RemoteSubdivision({...consoleOptions,changed:()=>renderTransport()});
 const profileSetup=new RemoteUserPrefs(consoleOptions);
 const trackFocus=new RemoteTrackFocus({...consoleOptions,changed:()=>{
   for(const row of rows.values())renderRow(row);
@@ -129,6 +132,11 @@ function renderTransport() {
   for(const [id,key] of Object.entries(controls)){
     pressed($(id),t?.[key].value);$(id).disabled=!idle || typeof t?.[key].value!=='boolean';
   }
+  for(const id of ['click-play','click-record']){
+    const shape=subdivision.fullShape();
+    if(shape)$(id).disabled=true;
+    $(id).title=shape?'Choose LUNA Click or LUNA + Shape to edit native click playback flags.':'';
+  }
   for(const [prefix,key] of rollSettings){
     const select=$(prefix+'-length'),form=$(prefix+'-custom');
     select.disabled=!idle;
@@ -163,6 +171,7 @@ function renderTransport() {
   timelineView.renderControls();
   trackFocus.renderAvailability();
   profileSetup.renderAvailability();
+  subdivision.renderAvailability();
   for(const b of $('marker-list').querySelectorAll('.marker-row'))b.disabled=!idle;
   for(const b of $('marker-list').querySelectorAll('.marker-edit'))b.disabled=changing;
 }
@@ -357,7 +366,10 @@ $('jump-form').addEventListener('submit',event=>{
   const mode=$('jump-mode').value,value=$('jump-location').value;
   void action(s=>RemoteLogic.jump(s,mode,value),'Locate');
 });
-for(const [id,key] of Object.entries(controls))bindButton(id,s=>s.transport[key].set(!s.transport[key].value),$(id).textContent);
+for(const [id,key] of Object.entries(controls))bindButton(id,s=>{
+  if(['click-play','click-record'].includes(id)&&subdivision.fullShape())throw Error('Choose LUNA Click or LUNA + Shape to edit native click flags.');
+  return s.transport[key].set(!s.transport[key].value);
+},$(id).textContent);
 for(const [prefix,key] of rollSettings){
   const select=$(prefix+'-length'),form=$(prefix+'-custom');
   const label=prefix==='pre'?'Set pre-roll':'Set post-roll';
@@ -403,9 +415,9 @@ function renderRow(r){
   r.arm.setAttribute('aria-label','Record enable '+name);pressed(r.arm,t.recordEnabled.value);
   r.monitor.setAttribute('aria-label','Input monitor '+name);pressed(r.monitor,t.inputMonitor.value);
   r.monitor.textContent=t.inputMonitoring.value===true?'IN ✓':'IN';
-  const ok=stopped()&&!busy&&!stopPending&&!finalizingTake&&t.frozen.value!==true&&t.enabled.value!==false;
-  r.arm.disabled=!ok||typeof t.recordEnabled.value!=='boolean';
-  r.monitor.disabled=!ok||t.trackType.value!=='audio'||typeof t.inputMonitor.value!=='boolean';
+  const idle=stopped()&&!busy&&!stopPending&&!finalizingTake;
+  r.arm.disabled=!idle||!RemoteLogic.recordControlAvailable(t,'recordEnabled');
+  r.monitor.disabled=!idle||!RemoteLogic.recordControlAvailable(t,'inputMonitor');
   r.selected.disabled=!connected()||busy||stopPending;
   const search=$('track-search').value.toLowerCase();
   r.root.hidden=(!name.toLowerCase().includes(search))||($('armed-only').checked&&t.recordEnabled.value!==true)||!trackFocus.allows(t,true);
@@ -435,13 +447,13 @@ function buildRows(){
     root.append(detail,arm,monitor);$('track-list').append(root);
     const r={track,root,selected,name,input,meter,fill,arm,monitor};rows.set(track.id,r);
     selected.addEventListener('change',()=>{const checked=selected.checked;void action(s=>RemoteLogic.selectTrack(s,track,checked),'Track selection');});
-    arm.addEventListener('click',()=>void action(()=>track.recordEnabled.set(!track.recordEnabled.value),'Track arm'));
-    monitor.addEventListener('click',()=>void action(()=>track.inputMonitor.set(!track.inputMonitor.value),'Input monitor'));
+    arm.addEventListener('click',()=>void action((s,valid)=>RemoteLogic.toggleRecordControl(track,'recordEnabled',()=>valid()&&stopped()),'Track arm'));
+    monitor.addEventListener('click',()=>void action((s,valid)=>RemoteLogic.toggleRecordControl(track,'inputMonitor',()=>valid()&&stopped()),'Input monitor'));
     for(const prop of [track.name,track.recordEnabled,track.inputMonitor,track.inputMonitoring,track.inputNodeUid,track.inputDesc,track.inputError,track.midiInputError,track.frozen,track.enabled,track.playlistUid,track.supportsAutoGain])
       rowOff.push(prop.onChange(()=>{renderRow(r);renderTransport();}));
     rowOff.push(track.meter.onChange(()=>{if(!document.hidden&&!root.hidden&&!$('tracks-panel').hidden)drawMeter(r);}));
     rowOff.push(track.meter.clip.onChange(()=>{if(!document.hidden&&!root.hidden&&!$('tracks-panel').hidden)drawMeter(r);}));
-    rowOff.push(track.recordEnabled.onChange(()=>warmArmedClips(track)),track.playlistUid.onChange(()=>warmArmedClips(track)));
+    rowOff.push(track.recordEnabled.onChange(()=>warmArmedClips(track)),track.playlistUid.onChange(()=>warmArmedClips(track)),track.comments.onChange(()=>{if(!RemoteLogic.isRecordTrack(track))buildRows();}));
     warmArmedClips(track);renderRow(r);drawMeter(r);
   }
   if(!tracks.length)$('track-list').append(element('p','empty','No recordable tracks in this session.'));
@@ -920,15 +932,16 @@ function clearSession(){
 }
 async function bindSession(){
   const ticket=++generation;clearSession();
-  if(luna.status.value!=='connected'){ $('session-name').textContent='Connection lost';say('Waiting for LUNA…');return; }
+  if(luna.status.value!=='connected'){ void subdivision.clear();$('session-name').textContent='Connection lost';say('Waiting for LUNA…');return; }
   const next=luna.sessions.current();
-  if(!next){$('session-name').textContent='Open a LUNA session';return;}
+  if(!next){void subdivision.clear();$('session-name').textContent='Open a LUNA session';return;}
   $('session-name').textContent='Loading session…';
   try{
     await next.ready();if(disposed||ticket!==generation)return;
     session=next;$('session-name').textContent=next.name.value||'LUNA session';say();
     trackFocus.bind(next,luna);
     profileSetup.bind(next,luna);
+    void subdivision.bind(next,luna);
     const t=next.transport;
     let recordingWasActive=t.recordEnabled.value===true;
     const refreshTakesAfterRecording=()=>{
@@ -954,7 +967,7 @@ async function bindSession(){
     sessionOff.push(next.tracks.onChange(buildRows),next.markers.onChange(buildMarkers),next.playlists.onChange(watchPlaylists),
       next.context.selectionTracks.onChange(renderTransport),next.context.lastSelectedTrack.onChange(renderTransport));
     buildRows();buildMarkers();watchPlaylists();renderCounter();renderTransport();void loadInputs();void bindAutoGain(next,ticket);void bindArmMode(next,ticket);void bindTakeMetadata(next,ticket);
-  }catch(error){if(ticket===generation){clearSession();say(error.message,true);$('session-name').textContent='Session unavailable';}}
+  }catch(error){if(ticket===generation){clearSession();void subdivision.clear();say(error.message,true);$('session-name').textContent='Session unavailable';}}
 }
 async function connect(){
   renderCounter();renderTransport();
@@ -968,7 +981,7 @@ async function connect(){
   globalOff.push(luna.sessions.onChange(bindSession),luna.sessions.focused.onChange(bindSession),luna.status.onChange(bindSession));
   await bindSession();
 }
-window.addEventListener('pagehide',()=>{disposed=true;++generation;clearSession();globalOff.splice(0).forEach(off=>off());void luna?.close();});
+window.addEventListener('pagehide',()=>{disposed=true;++generation;clearSession();globalOff.splice(0).forEach(off=>off());const client=luna;void subdivision.clear().finally(()=>client?.close());});
 window.addEventListener('pageshow',event=>{if(event.persisted&&disposed){disposed=false;void connect();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&connected()){renderCounter();renderTransport();rows.forEach(drawMeter);profileSetup.refreshIfOpen();}});
 connect().catch(error=>say(error.message,true));

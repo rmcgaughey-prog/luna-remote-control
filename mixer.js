@@ -187,7 +187,7 @@ class RemoteMixer extends RemoteMixControls {
     for(const ch of this.session.channelsInOrder){
       for(const prop of [ch.order,ch.folderUid,ch.folderMode].filter(Boolean))group.on(prop,()=>this.queueRender());
       group.on(ch.name,()=>{if(this.$('mix-search').value.trim())this.queueRender();});
-      if(ch instanceof Luna.Track)group.on(ch.recordEnabled,()=>{if(this.$('mix-filter').value==='armed')this.queueRender();});
+      if(ch instanceof Luna.Track){group.on(ch.recordEnabled,()=>{if(this.$('mix-filter').value==='armed')this.queueRender();});group.on(ch.comments,()=>this.queueRender());}
     }
     if(this.detailChannel&&!this.session.channelsInOrder.includes(this.detailChannel))this.closeDetail();
     this.queueRender();
@@ -261,6 +261,31 @@ class RemoteMixer extends RemoteMixControls {
     return channel.trackType.value==='instrument'?'Instrument':channel.trackType.value==='audio'?(channel.stemFormat.value==='stereo'?'Stereo audio':'Mono audio'):channel.trackType.value??'Track';
   }
 
+  recordButton(channel, group, key, letter, className, label) {
+    const button = this.node('button', className, letter);
+    const available = () => this.options.idle() && RemoteLogic.recordControlAvailable(channel, key);
+    const paint = () => {
+      button.setAttribute('aria-pressed', String(channel[key].value === true));
+      const name = channel.name.value ?? channel.id;
+      button.setAttribute('aria-label', `${label} ${name}`);
+      button.title = `${label} ${name}`;
+      if (key === 'inputMonitor') {
+        button.classList.toggle('monitoring', channel.inputMonitoring.value === true);
+        if (channel.inputMonitoring.value === true && channel.inputMonitor.value !== true) button.title += ' · Auto input monitoring active';
+      }
+      this.refreshAvailability();
+    };
+    for (const prop of [channel[key], channel.name, channel.frozen, channel.enabled]) group.on(prop, paint);
+    if (key === 'inputMonitor') group.on(channel.inputMonitoring, paint);
+    this.guard(button, group, available);
+    paint();
+    button.addEventListener('click', () => {
+      if (!available()) return;
+      this.options.action((session, valid) => RemoteLogic.toggleRecordControl(channel, key, () => valid() && this.options.transportStopped()), label);
+    });
+    return button;
+  }
+
   strip(channel,row,group,failed) {
     const strip=this.node('section','mix-strip'+(channel.isMaster?' master':''));
     strip.dataset.channel=channel.id;
@@ -310,6 +335,11 @@ class RemoteMixer extends RemoteMixControls {
     const {meter,clip}=this.meter(channel,group);
     faderRow.append(meter);
     strip.append(faderRow,db,clip);
+    const recordControls=this.node('div','mix-record-controls');
+    if(channel instanceof Luna.Track&&RemoteLogic.isRecordTrack(channel)){
+      recordControls.append(this.recordButton(channel,group,'recordEnabled','R','mix-record-arm','Record enable'),this.recordButton(channel,group,'inputMonitor','I','mix-input-monitor','Input monitor'));
+    }else recordControls.setAttribute('aria-hidden','true');
+    strip.append(recordControls);
     const buttons=this.node('div','mix-buttons');
     const mute=channel.main.controls.byId('mute'),solo=channel.controls.byId('solo');
     if(mute)buttons.append(this.toggle(mute,group,name.textContent+' mute','mix-mute',channel,'MUTE'));

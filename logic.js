@@ -1,7 +1,19 @@
 // Engine actions for LUNA Remote. This module also runs in the SDK mock tests.
 const RemoteLogic = {
+  isRecordTrack(track) {
+    return ['audio', 'instrument'].includes(track?.trackType?.value) && track.comments?.value !== 'Managed Shape click by com.rmcg.subdivision-click';
+  },
   recordTracks(session) {
-    return session.tracks.items.filter(track => ['audio', 'instrument'].includes(track.trackType.value));
+    return session.tracks.items.filter(track => this.isRecordTrack(track));
+  },
+  recordControlAvailable(track, key) {
+    if (!this.isRecordTrack(track) || track.frozen.value === true || track.enabled.value === false) return false;
+    if (key === 'inputMonitor' && track.trackType.value !== 'audio') return false;
+    return ['recordEnabled', 'inputMonitor'].includes(key) && typeof track[key]?.value === 'boolean';
+  },
+  async toggleRecordControl(track, key, canChange) {
+    if (!canChange() || !this.recordControlAvailable(track, key)) throw Error('Stop transport and select an available recording track.');
+    await track[key].set(!track[key].value);
   },
   armedTracks(session) {
     return this.recordTracks(session).filter(track => track.recordEnabled.value === true);
