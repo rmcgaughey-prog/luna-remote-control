@@ -337,3 +337,18 @@ body.performance-mode .transport .symbol{font-size:17px;line-height:18px}
  .performance-toolbar{margin:4px 0}
  .performance-countdown{padding-block:3px}
 }
+
+.studio-tools summary{padding:12px 4px;font-weight:700;cursor:pointer}
+.studio-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.studio-grid section{min-width:0}
+.studio-grid select,.studio-grid input,.studio-tools input[type=search]{width:100%;min-width:0;max-width:100%;font-size:16px;min-height:44px}
+.studio-grid input[type=checkbox]{width:20px;min-height:20px}
+.studio-grid .form-grid label{min-width:0}
+.studio-grid .hint,.studio-tools .hint{overflow-wrap:anywhere;white-space:pre-line}
+#studio-progress{width:100%}
+#channel-params{max-height:50vh;overflow:auto}
+.channel-param{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.channel-param input{width:100%;height:40px;touch-action:none;accent-color:#bec7cd}
+.channel-param select{min-height:44px;max-width:100%;font-size:16px}
+.channel-param output{font-size:12px;max-width:95px}
+.studio-tools .hint.error,#channel-status.error{color:#ff8178}

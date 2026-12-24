@@ -33,6 +33,7 @@ const trackFocus=new RemoteTrackFocus({...consoleOptions,changed:()=>{
   mixer.focusChanged();
   timelineView.focusChanged();
 }});
+const studio=new RemoteStudio(consoleOptions);
 const mixer=new RemoteMixer(consoleOptions);
 const clipTrace=new RemoteClipTrace({...consoleOptions,changed:()=>renderTransport(),showChannel:channel=>mixer.revealChannel(channel)});
 const cues=new RemoteCues(consoleOptions);
@@ -185,6 +186,7 @@ function renderTransport() {
   subdivision.renderAvailability();
   clipTrace.renderAvailability();
   performanceView.schedule();
+  studio.render();
   for(const b of $('marker-list').querySelectorAll('.marker-row'))b.disabled=!idle;
   for(const b of $('marker-list').querySelectorAll('.marker-edit'))b.disabled=changing;
 }
@@ -940,7 +942,7 @@ function applyColor(value){
 try{applyColor(localStorage.getItem('luna-remote.color'));}catch{applyColor('amber');}
 $('counter-color').addEventListener('change',()=>{const value=$('counter-color').value;applyColor(value);try{localStorage.setItem('luna-remote.color',value);}catch{}});
 function clearSession(){
-  performanceView.clear();profileSetup.clear();trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
+  studio.clear();performanceView.clear();profileSetup.clear();trackFocus.clear();mixer.deactivate(true);cues.deactivate(true);timelineView.deactivate(true);closeCounterLocation();
   [sessionOff,rowOff,markerOff,playlistOff,takeMetadataOff].forEach(list=>list.splice(0).forEach(off=>off()));
   armModeNode=null;armModeReady=false;gainServiceReady=false;takeMetadataStore=null;takeEditorId='';takeDraftDirty=false;$('bookmark-form').hidden=true;$('bookmark-name').value='';$('bookmark-notes').value='';$('new-track-form').hidden=true;$('new-track-name').value='';$('auto-gain-panel').hidden=true;$('open-auto-gain').setAttribute('aria-expanded','false');$('take-track').value='';$('take-version').value='';
   session=null;editingMarkerId=null;pendingCapture=null;lastRecording=null;lastTake=[];finalizingTake=false;$('jump-location').value='';busy=false;stopPending=false;stopRequested=true;pendingAction=undefined;inputs=[];++inputsGeneration;rows.clear();$('track-list').replaceChildren();$('marker-list').replaceChildren();$('marker-name').value='';$('punch-in').value='';$('punch-out').value='';
@@ -959,6 +961,7 @@ async function bindSession(){
     trackFocus.bind(next,luna);
     profileSetup.bind(next,luna);
     performanceView.bind(next);
+    studio.bind(next,luna);
     void subdivision.bind(next,luna);
     void clipTrace.bind(next,luna);
     const t=next.transport;

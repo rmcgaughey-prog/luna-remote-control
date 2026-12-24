@@ -1,6 +1,6 @@
 # LUNA Remote Control — User Guide
 
-**R-McG · v1.6.0**
+**R-McG · v1.7.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -141,6 +141,16 @@ Expand **More clip edits** to access:
 - Heal Previous or Heal Next to join adjoining pieces that continue the same source audio.
 
 Whole-clip operations require a fully visible clip. Native Cut, Copy, clip gain and Slip require an isolated audio or compatible clip to avoid unintentionally editing hidden overlapping clips. Cross-track moves require compatible track types and stem formats. Edit actions follow LUNA's native undo behavior.
+
+## Mixer and Session & Export
+
+Open **Mixer → FX / Sends** on a channel. Expand **Channel, routing & automation** to rename or color it, mark it as a device favorite, manage folders and groups, set solo safe, or create an aux bus. Choose an output and an aux destination. Add Route appends a send. Replace Routes replaces the selected output’s destinations after confirmation. Remove Route uses the chosen assignment. The Favorites mixer filter is local to the device.
+
+Choose an automation mode or load fader breakpoints. Enter a bar, beat and optional ticks plus a native fader value to add or update a point. In **Plug-ins & parameters**, choose an insert slot. Search compatible plug-ins by name, category or favorite. Load, remove, move or copy to an empty slot, search presets by name or tag, and recall or favorite a preset. Adjust parameters exposed by LUNA. Search to narrow long parameter lists.
+
+Open **Session & Export** below the tabs while stopped. Choose a recent session, create a session from a template, add a tag, or create a track from a favorite single-track preset. Import audio from the device into Sources. To copy a MIDI file into the session package, enter its absolute path on the LUNA computer. Check Unused Media previews the count without deleting files.
+
+Choose Main or select multiple tracks and buses for separate WAV stems. Pick two markers, an existing LUNA selection, or a start and end in bars and beats. Enter an existing absolute folder on the host computer and a prefix. LUNA writes uniquely named WAV files there. The panel shows progress, supports cancellation and lists the output paths on completion. Use a local folder you can access from the host.
 
 ## Performance Views
 

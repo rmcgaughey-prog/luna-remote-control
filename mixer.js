@@ -113,6 +113,8 @@ function bindBankSwipe(label,scroller,onBank) {
 class RemoteMixer extends RemoteMixControls {
   constructor(options) {
     super(options);
+    this.tools=new RemoteChannelTools(this);
+    this.favorites=new Set();
     this.bankSize=8;
     this.bank=0;
     this.collapsed=new Set();
@@ -157,6 +159,11 @@ class RemoteMixer extends RemoteMixControls {
       this.$('mix-search').value='';
       this.$('mix-filter').value='all';
       this.mixerSessionId=session.uid;
+      this.favoriteKey='luna-remote.mixer-favorites.'+session.uid;
+      try{
+        const ids=JSON.parse(localStorage.getItem(this.favoriteKey)??'[]');
+        this.favorites=new Set(Array.isArray(ids)?ids:[]);
+      }catch{this.favorites=new Set();}
     }
     this.session=session;
     this.client=client;
@@ -215,12 +222,21 @@ class RemoteMixer extends RemoteMixControls {
         if(mode==='system')return system;
         if(system)return false;
         if(!this.options.trackAllowed(ch,mode==='armed'))return false;
+        if(mode==='favorites')return this.favorites.has(ch.id);
         if(mode==='tracks')return ch instanceof Luna.Track||row.isFolder;
         if(mode==='buses')return ch instanceof Luna.Bus;
         if(mode==='armed')return ch instanceof Luna.Track&&ch.recordEnabled.value===true;
         return true;
       }
     });
+  }
+
+  toggleFavorite(channel){
+    if(this.favorites.has(channel.id))this.favorites.delete(channel.id);
+    else this.favorites.add(channel.id);
+    try{localStorage.setItem(this.favoriteKey,JSON.stringify([...this.favorites]));}catch{}
+    if(this.$('mix-filter').value==='favorites')this.queueRender();
+    this.tools.refreshAvailability();
   }
 
   revealChannel(channel) {
@@ -274,6 +290,7 @@ class RemoteMixer extends RemoteMixControls {
     const channel=this.detailChannel;
     const editable=!!channel&&this.options.idle()&&channel.frozen.value!==true&&channel.enabled.value!==false&&!this.bindings?.busy&&!this.detailBindings?.busy;
     this.$('mix-apply-preset').disabled=!editable||!row;
+    this.tools.refreshAvailability();
   }
 
   kind(channel) {
@@ -375,6 +392,7 @@ class RemoteMixer extends RemoteMixControls {
   }
 
   closeDetail() {
+    this.tools.close();
     this.detailGeneration++;
     this.presetGeneration++;
     this.detailBindings?.dispose();
@@ -413,6 +431,7 @@ class RemoteMixer extends RemoteMixControls {
       if(token!==this.detailGeneration)return;
       scope.on(channel.effects,()=>this.watchDetail());
       scope.on(channel.outputs,()=>this.watchDetail());
+      this.tools.bind(channel);
       this.watchDetail();
       if(category)void this.searchPresets();
       if(this.$('mix-detail').getBoundingClientRect().top>innerHeight-100)this.$('mix-detail').scrollIntoView({block:'nearest',behavior:'auto'});
@@ -437,6 +456,7 @@ class RemoteMixer extends RemoteMixControls {
       for(const send of sendSlots)group.on(send.assignments,()=>this.watchDetail());
       this.$('mix-inserts').replaceChildren(...(loaded.length?loaded.map(slot=>this.insertRow(slot,channel,group)):[this.node('p','hint','No loaded inserts.')]));
       this.$('mix-sends').replaceChildren(...(sends.length?sends.map(send=>this.sendRow(send,channel,group)):[this.node('p','hint','No assigned aux sends.')]));
+      this.tools.refresh();
       this.refreshAvailability();
     }).catch(error=>{if(token===this.detailGeneration)this.report(error);});
   }

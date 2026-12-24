@@ -1,5 +1,5 @@
 # LUNA Remote Control
-**By R-McG · v1.6.0**
+**By R-McG · v1.7.0**
 
 Control LUNA from your phone or tablet!!! Control LUNA’s transport, punch in, manage takes, edit clips, mix tracks and adjust headphone cues from your phone or tablet. Great for recording yourself from across the room.
 
@@ -81,3 +81,13 @@ Tap **Performance** above the transport. Choose **Lyrics**, **Chords** or **Sect
 Expand **Edit rulers and tempo** while stopped. Use **New entry** and enter a bar, beat and optional ticks, or use the playhead. Choose an existing entry to change its text or confirm deletion. Map changes require a location. Time signatures start at the first beat of a bar. **Tap Tempo** fills the BPM field. Use **Apply Map Change** to write it. Playback speed is available where LUNA exposes tempo percent and is separate from the tempo map.
 
 For analysis, select a time range on one audio track in LUNA. **Detect Chords** and **Transcribe to Ruler** explicitly start a LUNA analysis job. Availability depends on the host and provider. Analysis may upload selected audio and replace ruler entries in the range. Progress and cancellation are shown when available.
+
+## Mixer and Session & Export (v1.7)
+
+Open **Mixer → FX / Sends** on a channel. Expand **Channel, routing & automation** to rename or color it, mark it as a device favorite, manage folders and groups, set solo safe, or create an aux bus. Choose an output and an aux destination. Add Route appends a send. Replace Routes replaces the selected output’s destinations after confirmation. Remove Route uses the chosen assignment. The Favorites mixer filter is local to the device.
+
+Choose an automation mode or load fader breakpoints. Enter a bar, beat and optional ticks plus a native fader value to add or update a point. In **Plug-ins & parameters**, choose an insert slot. Search compatible plug-ins by name, category or favorite. Load, remove, move or copy to an empty slot, search presets by name or tag, and recall or favorite a preset. Adjust parameters exposed by LUNA. Search to narrow long parameter lists.
+
+Open **Session & Export** below the tabs while stopped. Choose a recent session, create a session from a template, add a tag, or create a track from a favorite single-track preset. Import audio from the device into Sources. To copy a MIDI file into the session package, enter its absolute path on the LUNA computer. Check Unused Media previews the count without deleting files.
+
+Choose Main or select multiple tracks and buses for separate WAV stems. Pick two markers, an existing LUNA selection, or a start and end in bars and beats. Enter an existing absolute folder on the host computer and a prefix. LUNA writes uniquely named WAV files there. The panel shows progress, supports cancellation and lists the output paths on completion. Use a local folder you can access from the host.

@@ -3,7 +3,7 @@
 <title>LUNA Remote Control — R-McG</title><link rel="stylesheet" href="luna-tokens.css"><link rel="stylesheet" href="remote.css"></head>
 <body>
 <header class="top">
- <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.6.0</span><button id="performance-toggle" type="button" aria-controls="performance-screen" aria-pressed="false">Performance</button><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
+ <div class="title"><strong>LUNA Remote Control</strong><div class="title-actions"><span class="brand">R-McG · 1.7.0</span><button id="performance-toggle" type="button" aria-controls="performance-screen" aria-pressed="false">Performance</button><button id="counter-expand" type="button" aria-pressed="false" aria-label="Expand Bar and Beat tracking view">⤢ Expand</button></div></div>
  <div class="connection"><span id="connection-dot"></span><span id="session-name">Connecting to LUNA…</span><span id="state">OFFLINE</span></div>
  <div class="counter" id="counter-locate" role="button" tabindex="0" aria-label="Enter a bar, beat and optional tick to locate" aria-expanded="false" aria-controls="counter-location-form" title="Tap to enter a location">
   <div class="digits"><div id="bar" class="number" role="img" aria-label="Bar unavailable"></div><span>BAR</span></div>
@@ -101,6 +101,52 @@
 </section>
 <main>
  <nav class="tabs" aria-label="Views"><button id="tracks-tab" aria-pressed="true">Tracks</button><button id="markers-tab" aria-pressed="false">Markers</button><button id="takes-tab" aria-pressed="false">Takes</button><button id="mixer-tab" aria-pressed="false">Mixer</button><button id="cues-tab" aria-pressed="false">Cues</button><button id="timeline-tab" aria-pressed="false">Edit</button></nav>
+<details id="studio" class="panel studio-tools">
+ <summary>Session &amp; Export</summary>
+ <div class="studio-grid">
+  <section class="remote-form">
+   <h2>Sessions</h2>
+   <label>Recent sessions<select id="studio-recent"></select></label>
+   <button id="studio-open">Open or Focus</button>
+   <label>Template<select id="studio-template"></select></label>
+   <label>New session name<input id="studio-name" maxlength="80"></label>
+   <button id="studio-new">Create from Template</button>
+   <label>Favorite track preset<select id="studio-track-preset"></select></label>
+   <button id="studio-track-create">Create Track from Preset</button>
+   <label>Tag current session<input id="studio-tag" maxlength="64"></label>
+   <button id="studio-tag-save">Add Tag</button>
+   <p id="studio-tags" class="hint"></p>
+  </section>
+  <section class="remote-form">
+   <h2>Session media</h2>
+   <label>Audio file<input id="studio-file" type="file" accept=".wav,.aif,.aiff,.flac,.mp3,.m4a"></label>
+   <button id="studio-upload">Import to Sources</button>
+   <label>MIDI path on LUNA computer<input id="studio-midi" placeholder="/Users/Shared/file.mid" autocomplete="off"></label>
+   <button id="studio-midi-import">Copy MIDI to Session</button>
+   <label>Sources<select id="studio-sources"></select></label>
+   <p id="studio-source-info" class="hint"></p>
+   <button id="studio-refresh">Refresh Session Lists</button>
+   <button id="studio-unused">Check Unused Media</button>
+   <p id="studio-media" class="hint"></p>
+  </section>
+  <section class="remote-form">
+   <h2>Export WAV</h2>
+   <label>Output<select id="studio-mode"><option value="main">Main</option><option value="stems">Selected channels as separate files</option></select></label>
+   <label id="studio-channel-label" hidden>Tracks and buses<select id="studio-channels" multiple size="5"></select></label>
+   <label>Range<select id="studio-range"><option value="markers">Between markers</option><option value="selection">LUNA selection</option><option value="custom">Bar and beat</option></select></label>
+   <div class="form-grid" id="studio-markers"><label>Start<select id="studio-from"></select></label><label>End<select id="studio-to"></select></label></div>
+   <div class="form-grid" id="studio-bars" hidden><label>Start<input id="studio-start" placeholder="1 1"></label><label>End<input id="studio-end" placeholder="9 1"></label></div>
+   <label>Folder on the LUNA computer<input id="studio-folder" placeholder="/Users/Shared" autocomplete="off"></label>
+   <label>File prefix<input id="studio-prefix" maxlength="64" value="Mix"></label>
+   <label class="inline-check"><input type="checkbox" id="studio-realtime"> Real-time render</label>
+   <p class="hint">LUNA writes uniquely named files on the host computer. The selection is restored after starting the render.</p>
+   <button id="studio-bounce">Export WAV</button>
+   <button id="studio-abort" hidden>Cancel Export</button>
+  </section>
+ </div>
+ <progress id="studio-progress" max="1" hidden aria-label="Transfer or render progress"></progress>
+ <p id="studio-status" role="status" class="hint"></p>
+</details>
  <section class="panel setup-section" aria-label="Studio setup and User Prefs">
   <details id="setup-panel">
    <summary>Setup <span id="setup-summary">User Prefs</span></summary>
@@ -273,12 +319,73 @@
    </div>
   </details>
   <div class="mix-toolbar"><input id="mix-search" type="search" placeholder="Find a channel" aria-label="Find a mixer channel">
-   <select id="mix-filter" aria-label="Channel filter"><option value="all">All channels</option><option value="tracks">Tracks</option><option value="buses">Buses</option><option value="armed">Armed</option><option value="system">System</option></select></div>
+   <select id="mix-filter" aria-label="Channel filter"><option value="all">All channels</option><option value="tracks">Tracks</option><option value="buses">Buses</option><option value="armed">Armed</option><option value="favorites">Favorites</option><option value="system">System</option></select></div>
   <div class="mix-bank"><button id="mix-undo" aria-label="Undo mixer edit">↶</button><button id="mix-redo" aria-label="Redo mixer edit">↷</button><button id="mix-prev" aria-label="Previous channel bank">◀</button><span id="mix-bank-label" aria-live="polite">—</span><button id="mix-next" aria-label="Next channel bank">▶</button></div>
   <div id="mix-status" class="hint" role="status"></div>
   <div class="mix-console"><div id="mix-strips" class="mix-strips" aria-label="Channel strips"></div></div>
   <section id="mix-detail" class="mix-detail" hidden aria-label="Channel details">
    <div class="mix-detail-header"><h2 id="mix-detail-title">Channel</h2><button id="mix-detail-close">Close</button></div>
+<details id="channel-tools" class="setup-details studio-tools">
+ <summary>Channel, routing &amp; automation</summary>
+ <div class="studio-grid">
+  <section class="remote-form">
+   <button id="channel-favorite" aria-pressed="false">Favorite Channel</button>
+   <label>Channel name<input id="channel-name" maxlength="80"></label><button id="channel-rename">Rename</button>
+   <label>Color<input id="channel-color" type="color"></label><button id="channel-paint">Apply Color</button>
+   <button id="channel-safe" aria-pressed="false">Solo Safe</button>
+   <label>Folder<select id="channel-folder"></select></label><button id="channel-move">Move to Folder</button>
+   <label>Group<select id="channel-group"></select></label><div class="form-actions"><button id="channel-group-add">Join Group</button><button id="channel-group-remove">Leave Group</button></div>
+   <label>New bus or folder name<input id="channel-new-name" maxlength="80"></label>
+   <div class="form-actions"><button id="channel-new-bus">New Aux</button><button id="channel-new-folder">New Folder</button></div>
+   <button id="channel-new-group">Create Mix Group with Channel</button>
+  </section>
+  <section class="remote-form">
+   <label>Output<select id="channel-output"></select></label>
+   <p id="channel-route" class="hint"></p>
+   <label>Destination<select id="channel-bus"></select></label>
+   <div class="form-actions"><button id="channel-assign">Add Route</button><button id="channel-retarget">Replace Routes</button></div>
+   <label>Remove one route<select id="channel-remove-route"></select></label><button id="channel-unassign">Remove Route</button>
+  </section>
+  <section class="remote-form">
+   <label>Automation mode<select id="channel-automation"><option>off</option><option>read</option><option>write</option><option>touch</option><option>latch</option></select></label>
+   <button id="channel-set-mode">Apply Mode</button>
+   <label>Fader breakpoints<select id="channel-points"></select></label>
+   <button id="channel-read-points">Load Breakpoints</button>
+   <label>Bar, beat, ticks<input id="channel-point-time" placeholder="4 1"></label>
+   <label>Native fader value<input id="channel-point-value" type="number" step="any"></label>
+   <button id="channel-point-save">Set Breakpoint</button>
+  </section>
+ </div>
+</details>
+<details id="channel-plugins" class="setup-details studio-tools">
+ <summary>Plug-ins &amp; parameters</summary>
+ <div class="studio-grid">
+  <section class="remote-form">
+   <label>Insert slot<select id="channel-slot"></select></label>
+   <label>Search plug-ins<input id="channel-search" type="search"></label>
+   <label>Category<input id="channel-category" placeholder="Any"></label>
+   <label class="inline-check"><input id="channel-favorites" type="checkbox"> Favorites only</label>
+   <button id="channel-find">Search Plug-ins</button>
+   <select id="channel-results" aria-label="Compatible plug-ins"></select>
+   <div class="form-actions"><button id="channel-load">Load Plug-in</button><button id="channel-clear">Remove</button></div>
+   <label>Destination channel<select id="channel-destination"></select></label>
+   <label>Destination slot<select id="channel-dest-slot"></select></label>
+   <div class="form-actions"><button id="channel-copy">Copy</button><button id="channel-transfer">Move</button></div>
+  </section>
+  <section class="remote-form">
+   <h2>Plug-in presets</h2>
+   <label>Search presets<input id="channel-preset-search" type="search"></label>
+   <label>Tag<input id="channel-tag"></label>
+   <label class="inline-check"><input id="channel-preset-favorites" type="checkbox"> Favorites only</label>
+   <button id="channel-find-presets">Search Presets</button>
+   <select id="channel-preset" aria-label="Plug-in presets"></select>
+   <div class="form-actions"><button id="channel-preset-load">Recall</button><button id="channel-star">Favorite</button></div>
+  </section>
+ </div>
+ <label>Find a parameter<input id="channel-param-search" type="search"></label>
+ <div id="channel-params"></div>
+</details>
+<p id="channel-status" class="hint" role="status"></p>
    <h3>Inserts</h3><div id="mix-inserts"></div><div id="mix-insert-status" class="hint" role="status"></div>
    <h3>Aux sends</h3><div id="mix-sends"></div>
    <section id="mix-preset-panel">
@@ -389,4 +496,4 @@
   <div id="marker-list"></div>
  </section>
 </main>
-<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="performance-logic.js"></script><script src="performance-ui.js"></script><script src="main.js"></script></body></html>
+<script src="compat.js"></script><script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="counter.js"></script><script src="track-focus.js"></script><script src="track-focus-ui.js"></script><script src="user-prefs-logic.js"></script><script src="user-prefs-ui.js"></script><script src="subdivision-shape.js"></script><script src="subdivision-standalone.js"></script><script src="subdivision-controller.js"></script><script src="subdivision-ui.js"></script><script src="cliptrace-logic.js"></script><script src="cliptrace-meters.js"></script><script src="cliptrace-controller.js"></script><script src="cliptrace-ui.js"></script><script src="studio.js"></script><script src="channel-tools.js"></script><script src="mixer.js"></script><script src="cues.js"></script><script src="quantize-logic.js"></script><script src="quantize-host.js"></script><script src="quantize-library.js"></script><script src="quantize-ui.js"></script><script src="timeline.js"></script><script src="performance-logic.js"></script><script src="performance-ui.js"></script><script src="main.js"></script></body></html>
